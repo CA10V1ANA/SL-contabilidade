@@ -19,7 +19,10 @@ export const site: SiteConfig = {
     accounting: "Olá, SL! Gostaria de conhecer os serviços contábeis e solicitar uma proposta.",
     coworking: "Olá, SL! Gostaria de consultar a disponibilidade de endereço fiscal ou sala de reunião.",
   },
-  units: [{ city: "Horizonte", state: "CE" }, { city: "Pacajus", state: "CE" }],
+  units: [
+    { city: "Horizonte", state: "CE", address: "Av. Juvenal de Castro, 316 · Centro", hours: "Segunda a sexta, das 8h às 17h" },
+    { city: "Pacajus", state: "CE", address: "Rua Poeta Pedro Cesario, 212 · Centro", hours: "Segunda a sexta, das 8h às 17h" },
+  ],
   services: [
     { id: "opening", number: "01", title: "Abrir minha empresa", description: "Orientação para organizar os primeiros passos da formalização do seu negócio.", examples: ["Abertura de empresa", "Dúvidas sobre formalização", "Orientação inicial"], action: "Vamos tirar sua ideia do papel" },
     { id: "accounting", number: "02", title: "Cuidar da contabilidade", description: "Conheça o suporte contábil, fiscal e tributário da SL para a rotina da sua empresa.", examples: ["Serviços contábeis", "Fiscal e tributário", "Imposto de Renda"], action: "Converse sobre sua contabilidade" },
@@ -49,3 +52,11 @@ export const navigation = [
   { href: "#solucoes", label: "Soluções" }, { href: "#a-sl", label: "A SL" },
   { href: "#coworking", label: "Coworking" }, { href: "#contato", label: "Contato" },
 ];
+
+export function unitMapHref(unit: Unit) {
+  if (unit.mapUrl) return unit.mapUrl;
+  if (!unit.address) return undefined;
+  const address = unit.address.replace(" · ", ", ");
+  const query = encodeURIComponent(`${address}, ${unit.city} - ${unit.state}`);
+  return `https://www.google.com/maps/search/?api=1&query=${query}`;
+}

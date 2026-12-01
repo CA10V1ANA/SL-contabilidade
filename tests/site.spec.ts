@@ -87,3 +87,30 @@ test("movimento reduzido e conteúdo sem JavaScript", async ({ browser, page }) 
   await expect(staticPage.getByRole("heading", { name: "Perto do seu negócio." })).toBeVisible();
   await context.close();
 });
+
+test("pins e endereços direcionam ao Maps da unidade correta", async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await context.route("https://www.google.com/maps/search/**", route => route.fulfill({
+    contentType: "text/html", body: "<title>Maps — destino de teste</title>",
+  }));
+  await page.goto("/#contato");
+  for (const [city, address] of [
+    ["Horizonte", "Av. Juvenal de Castro, 316"],
+    ["Pacajus", "Rua Poeta Pedro Cesario, 212"],
+  ]) {
+    const link = page.getByRole("link", { name: city + ": ver no mapa (Google Maps, nova aba)" });
+    await expect(link).toContainText(address);
+    await expect(link.locator(".unit-heading svg")).toBeVisible();
+    await expect(link.locator("..")).toContainText("Segunda a sexta, das 8h às 17h");
+    const popupPromise = context.waitForEvent("page");
+    await link.locator(".unit-heading svg").click();
+    const popup = await popupPromise;
+    await popup.waitForLoadState("domcontentloaded");
+    const url = new URL(popup.url());
+    expect(url.origin).toBe("https://www.google.com");
+    expect(url.pathname).toBe("/maps/search/");
+    expect(url.searchParams.get("api")).toBe("1");
+    expect(url.searchParams.get("query")).toBe(address + ", Centro, " + city + " - CE");
+    await popup.close();
+  }
+});

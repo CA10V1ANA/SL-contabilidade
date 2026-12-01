@@ -135,6 +135,10 @@ h1 > span { color: var(--blue); }
 .unit h3 { font-size: 31px; letter-spacing: -.04em; }
 .unit-heading span { display: flex; align-items: center; gap: 12px; font-size: 10px; color: var(--blue); }
 .unit > p, .unit > a { display: block; margin-top: 9px; font-size: 13px; line-height: 1.6; }
+.unit > .unit-location { margin-top: 0; border-radius: 4px; }
+.unit-address { margin-top: 6px; }
+.unit-map-label { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; color: var(--blue); font-weight: 700; }
+.unit-location:hover .unit-map-label, .unit-location:focus-visible .unit-map-label { text-decoration: underline; }
 .unit-note { font-size: 11px; line-height: 1.8; color: var(--muted); margin-top: 15px; max-width: 360px; }
 .contact-channel { margin-top: 45px; padding-top: 28px; border-top: 1px solid #d9deea; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .contact-channel .eyebrow { font-size: 9px; color: var(--muted); margin-bottom: 9px; }

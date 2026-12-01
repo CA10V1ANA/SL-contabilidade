@@ -36,13 +36,13 @@ Editar **src/config/site.ts**:
 
 - `whatsapp`: configurado com o número confirmado pelo cliente, **+55 85 3336-4534** (`558533364534`). Os botões gerais e de cada serviço abrem o WhatsApp com a mensagem correspondente, preparada para o visitante enviar.
 - `messages`: mensagens contextualizadas por serviço; o link apenas prepara a conversa, sem enviar automaticamente.
-- `units`: confirmar endereço, horário, telefone e URL exata de mapa de cada unidade. Campos ausentes não são renderizados. Não inferir disponibilidade de um serviço nas duas unidades.
+- `units`: endereços e horários de Horizonte e Pacajus conforme o destaque Localização da SL. O link do Google Maps usa o endereço, a cidade e o estado, a menos que haja um `mapUrl` específico. Campos ausentes não são renderizados. Não inferir disponibilidade de um serviço nas duas unidades.
 - `images`: substituir as fotos ilustrativas por fotos autorizadas da equipe, atendimento e instalações. Atualizar descrição, legenda e dimensões. Nenhuma fotografia atual representa a SL.
 - `services` e `faq`: validar o escopo e as condições de atendimento com o cliente.
 - Logo oficial: substituir a identificação tipográfica provisória em `src/components/shared.tsx` e o favicon em `src/app/icon.svg`.
 - Domínio: confirmar antes de adicionar canonical, sitemap ou dados estruturados com URLs absolutas.
 
-Sem WhatsApp, os CTAs chegam a `#contato`, onde o visitante encontra o Instagram real. Endereços, prazos, preços, depoimentos e métricas não foram inventados. Os contatos do coworking solicitam informações; não confirmam reservas.
+Sem WhatsApp, os CTAs chegam a `#contato`, onde o visitante encontra o Instagram real. Prazos, preços, depoimentos e métricas não foram inventados. Os contatos do coworking solicitam informações; não confirmam reservas.
 
 ## Imagens e licenças
 
