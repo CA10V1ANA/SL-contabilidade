@@ -34,8 +34,8 @@ Os testes usam o servidor de produção (e reutilizam a porta 3000 se já estive
 
 Editar **src/config/site.ts**:
 
-- `whatsapp`: configurado com o número confirmado pelo cliente, **+55 85 3336-4534** (`558533364534`). Os botões gerais e de cada serviço abrem o WhatsApp com a mensagem correspondente, preparada para o visitante enviar.
-- `messages`: mensagens contextualizadas por serviço; o link apenas prepara a conversa, sem enviar automaticamente.
+- `whatsapp`: configurado com o número confirmado pelo cliente, **+55 85 3336-4534** (`558533364534`). Os botões gerais de contato abrem o WhatsApp diretamente. Os CTAs de serviço abrem uma triagem curta; o visitante revisa e envia a mensagem pelo WhatsApp.
+- `messages` e `src/config/service-inquiry.ts`: mensagens e perguntas por serviço. As respostas não são gravadas pelo site. No WhatsApp, a mensagem é preenchida para revisão; nenhum envio é automático.
 - `units`: endereços e horários de Horizonte e Pacajus conforme o destaque Localização da SL. O link do Google Maps usa o endereço, a cidade e o estado, a menos que haja um `mapUrl` específico. Campos ausentes não são renderizados. Não inferir disponibilidade de um serviço nas duas unidades.
 - `images`: substituir as fotos ilustrativas por fotos autorizadas da equipe, atendimento e instalações. Atualizar descrição, legenda e dimensões. Nenhuma fotografia atual representa a SL.
 - `services` e `faq`: validar o escopo e as condições de atendimento com o cliente.

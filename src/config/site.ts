@@ -1,7 +1,8 @@
-export type ContactTopic = "general" | "opening" | "accounting" | "coworking";
+export type ServiceTopic = "opening" | "accounting" | "coworking";
+export type ContactTopic = "general" | ServiceTopic;
 export type Unit = { city: string; state: string; address?: string; hours?: string; phone?: string; mapUrl?: string };
 export type SiteImage = { src: string; alt: string; width: number; height: number; caption: string; source: string };
-export type Service = { id: ContactTopic; number: string; title: string; description: string; examples: string[]; action: string };
+export type Service = { id: ServiceTopic; number: string; title: string; description: string; examples: string[]; action: string };
 export type SiteConfig = {
   name: string; instagram: string; whatsapp?: string;
   messages: Record<ContactTopic, string>; units: Unit[]; services: Service[];

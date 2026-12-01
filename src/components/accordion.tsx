@@ -3,7 +3,7 @@ import { useState, useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import { type Service, type SiteConfig } from "@/config/site";
-import { ContactLink } from "./shared";
+import { ServiceInquiry } from "./service-inquiry";
 export function Accordion({ services, questions }: { services?: Service[]; questions?: SiteConfig["faq"] }) {
   const [active, setActive] = useState<number | null>(services ? 0 : null);
   const base = useId();
@@ -20,7 +20,7 @@ export function Accordion({ services, questions }: { services?: Service[]; quest
         {expanded ? <Minus className="toggle-icon" size={19} aria-hidden="true" /> : <Plus className="toggle-icon" size={19} aria-hidden="true" />}
       </button></h3>
       <motion.div id={panel} role="region" aria-labelledby={button} aria-hidden={!expanded} inert={!expanded} initial={false} animate={{ height: expanded ? "auto" : 0 }} transition={{ duration: reduced ? 0 : .28, ease: [.25, .1, .25, 1] }} className="accordion-panel">
-        <div className="accordion-body"><p>{entry.description}</p>{entry.service ? <><ul className="service-tags">{entry.service.examples.map(e => <li key={e}>{e}</li>)}</ul><ContactLink topic={entry.service.id} className="text-button">{entry.service.action}</ContactLink></> : null}</div>
+        <div className="accordion-body"><p>{entry.description}</p>{entry.service ? <><ul className="service-tags">{entry.service.examples.map(e => <li key={e}>{e}</li>)}</ul><ServiceInquiry topic={entry.service.id} label={entry.service.action} className="text-button" /></> : null}</div>
       </motion.div>
     </div>;
   })}</div>;

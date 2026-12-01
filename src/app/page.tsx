@@ -7,6 +7,7 @@ import { DirectionArtwork } from "@/components/direction-artwork";
 import { Accordion } from "@/components/accordion";
 import { Gallery } from "@/components/gallery";
 import { Reveal } from "@/components/reveal";
+import { ServiceInquiry } from "@/components/service-inquiry";
 export default function Home() {
   return <>
     <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
@@ -29,7 +30,7 @@ export default function Home() {
         <div className="container about-grid"><Reveal className="about-copy"><SectionLabel>02 / A SL</SectionLabel><h2 id="about-title">Pessoas<br />{" "}próximas.<br />{" "}Orientação<br />{" "}<span className="blue-text">clara.</span></h2><p>A SL reúne contabilidade e coworking para apoiar quem empreende, com atendimento próximo e atenção às necessidades de cada negócio.</p><ContactLink className="text-button">Conheça a SL de perto</ContactLink></Reveal><figure className="about-photo"><Image src={site.images.about.src} alt={site.images.about.alt} fill sizes="(max-width: 899px) 100vw, 60vw" /><figcaption>{site.images.about.caption}</figcaption><span className="photo-corner" aria-hidden="true">↗</span></figure></div>
       </section>
       <section id="coworking" className="coworking" tabIndex={-1} aria-labelledby="coworking-title">
-        <div className="container coworking-grid"><Reveal className="coworking-copy"><SectionLabel>03 / Coworking</SectionLabel><h2 id="coworking-title">Seu<br />{" "}próximo<br />{" "}espaço<span>.</span></h2><p>Conheça a estrutura da SL e consulte as opções para o seu negócio.</p><ContactLink topic="coworking" className="button-outline">Consultar disponibilidade</ContactLink></Reveal><Reveal className="coworking-media"><Gallery images={site.images.coworking} /></Reveal></div>
+        <div className="container coworking-grid"><Reveal className="coworking-copy"><SectionLabel>03 / Coworking</SectionLabel><h2 id="coworking-title">Seu<br />{" "}próximo<br />{" "}espaço<span>.</span></h2><p>Conheça a estrutura da SL e consulte as opções para o seu negócio.</p><ServiceInquiry topic="coworking" label="Consultar disponibilidade" className="button-outline" /></Reveal><Reveal className="coworking-media"><Gallery images={site.images.coworking} /></Reveal></div>
       </section>
       <section id="duvidas" className="container section faq" tabIndex={-1} aria-labelledby="faq-title"><Reveal className="section-intro"><SectionLabel>04 / Dúvidas frequentes</SectionLabel><h2 id="faq-title">Vamos<br />{" "}simplificar<span className="blue-text">.</span></h2><p>Uma boa conversa é o primeiro passo.</p></Reveal><Reveal><Accordion questions={site.faq} /></Reveal></section>
       <section id="contato" className="contact" tabIndex={-1} aria-labelledby="contact-title"><div className="container"><div className="contact-grid"><Reveal><SectionLabel>05 / Onde estamos</SectionLabel><h2 id="contact-title">Perto do<br />{" "}seu negócio<span className="blue-text">.</span></h2></Reveal><div className="units">{site.units.map(unit => {

@@ -27,7 +27,7 @@ test("acordeões, galeria e destinos de contato", async ({ page }) => {
   const accounting = page.getByRole("button", { name: "02 Cuidar da contabilidade" });
   await accounting.click();
   await expect(accounting).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("link", { name: "Converse sobre sua contabilidade" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Converse sobre sua contabilidade" })).toBeVisible();
   await accounting.press("Enter");
   await expect(accounting).toHaveAttribute("aria-expanded", "false");
   const faq = page.getByRole("button", { name: "Como solicitar uma proposta?" });
@@ -113,4 +113,56 @@ test("pins e endereços direcionam ao Maps da unidade correta", async ({ page, c
     expect(url.searchParams.get("query")).toBe(address + ", Centro, " + city + " - CE");
     await popup.close();
   }
+});
+
+test("cada serviço abre seu formulário e monta a mensagem sem disparar o envio", async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await context.route("https://wa.me/**", route => route.fulfill({ contentType: "text/html", body: "<title>WhatsApp de teste</title>" }));
+  await page.goto("/#solucoes");
+  const cases = [
+    { trigger: "Vamos tirar sua ideia do papel", title: "Vamos tirar sua empresa do papel?", label: "Em que etapa você está?", value: "Já defini a atividade", summary: "Etapa" },
+    { accordion: "02 Cuidar da contabilidade", trigger: "Converse sobre sua contabilidade", title: "Que apoio contábil você precisa?", label: "Com o que podemos ajudar?", value: "Imposto de Renda", summary: "Necessidade" },
+    { accordion: "03 Conhecer o coworking", trigger: "Encontre seu próximo espaço", title: "Qual espaço funciona pra você?", label: "O que você quer consultar?", value: "Sala de reunião", summary: "Interesse" },
+  ];
+  for (const item of cases) {
+    if (item.accordion) await page.getByRole("button", { name: item.accordion }).click();
+    const trigger = page.getByRole("button", { name: item.trigger, exact: true });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: item.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("Contabilidade", { exact: false }).first()).toBeVisible();
+    const question = dialog.getByLabel(item.label, { exact: true });
+    const send = dialog.getByRole("button", { name: "Continuar no WhatsApp" });
+    await send.click();
+    expect(context.pages()).toHaveLength(1);
+    await expect(question).toBeFocused();
+    await question.selectOption(item.value);
+    await dialog.getByLabel(/Unidade de interesse/).selectOption("Pacajus");
+    await dialog.getByLabel(/Quer acrescentar algo/).fill("Quero saber como funciona.");
+    if (item.summary === "Etapa") {
+      const accessibility = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      expect(accessibility.violations).toEqual([]);
+    }
+    const popupPromise = context.waitForEvent("page");
+    await send.click();
+    const popup = await popupPromise;
+    await popup.waitForLoadState("domcontentloaded");
+    const url = new URL(popup.url());
+    expect(url.origin).toBe("https://wa.me");
+    expect(url.pathname).toBe("/558533364534");
+    expect([...url.searchParams.keys()]).toEqual(["text"]);
+    const message = url.searchParams.get("text");
+    expect(message).toContain(`${item.summary}: ${item.value}`);
+    expect(message).toContain("Unidade de interesse: Pacajus");
+    expect(message).toContain("Detalhes: Quero saber como funciona.");
+    await popup.close();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await expect(question).toHaveValue("");
+    await dialog.getByRole("button", { name: "Fechar formulário" }).click();
+  }
+  await page.getByRole("button", { name: "Consultar disponibilidade" }).click();
+  await expect(page.getByRole("dialog", { name: "Qual espaço funciona pra você?" })).toBeVisible();
 });

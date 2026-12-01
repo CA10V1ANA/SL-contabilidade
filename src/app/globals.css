@@ -332,3 +332,39 @@ h1 > span { color: var(--blue); }
   .accordion-body p { font-size: 14px; }
   .about-copy > p:not(.section-label) { font-size: 14px; }
 }
+
+/* Service intake uses the institutional palette and typography. */
+html:has(.inquiry-dialog[open]) { overflow: hidden; }
+.inquiry-dialog { position: fixed; inset: 0; margin: auto; width: min(590px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 24px 80px #10152b4d; }
+.inquiry-dialog::backdrop { background: #10152bab; }
+.inquiry-header { position: relative; background: var(--blue); color: #fff; padding: 24px 72px 22px 28px; border-bottom: 5px solid var(--yellow); }
+.inquiry-brand { display: flex; align-items: center; gap: 10px; }
+.inquiry-brand > :first-child { font-size: 31px; font-weight: 850; letter-spacing: -.075em; line-height: 1; }
+.inquiry-brand > :nth-child(2) { font-weight: 300; font-size: 25px; }
+.inquiry-brand > :last-child { font-size: 8px; font-weight: 800; line-height: 1.35; letter-spacing: .1em; text-transform: uppercase; }
+.inquiry-close { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff75; border-radius: 50%; }
+.inquiry-close:hover { background: #ffffff24; }
+.inquiry-close:focus-visible { outline-color: var(--yellow); outline-offset: 2px; }
+.inquiry-dialog .inquiry-kicker { margin: 14px 0 5px; color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.inquiry-dialog h2 { font-size: clamp(28px, 4.5vw, 39px); line-height: 1.08; }
+.inquiry-dialog .inquiry-header p:last-child { margin-top: 9px; color: #fff; font-size: 13px; line-height: 1.5; }
+.inquiry-form { display: grid; gap: 12px; padding: 21px 28px 24px; }
+.inquiry-questions { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; }
+.inquiry-field { display: grid; gap: 5px; min-width: 0; font-size: 13px; font-weight: 750; }
+.inquiry-field:last-child { grid-column: 1 / -1; }
+.inquiry-field small { margin-left: 7px; color: var(--muted); font-size: 10px; font-weight: 600; }
+.inquiry-field select, .inquiry-field textarea { width: 100%; min-height: 44px; border: 1px solid #747e96; border-radius: 7px; background: #f6f7fb; padding: 9px 10px; color: var(--ink); font: inherit; font-weight: 550; }
+.inquiry-field textarea { resize: vertical; }
+.inquiry-field textarea::placeholder { color: var(--muted); }
+.inquiry-field :is(select, textarea):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.inquiry-dialog .inquiry-privacy { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.inquiry-submit { justify-self: start; }
+@media (max-width: 520px) {
+  .inquiry-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  .inquiry-header { padding: 17px 62px 17px 18px; }
+  .inquiry-close { top: 10px; right: 10px; }
+  .inquiry-form { padding: 16px 18px 19px; }
+  .inquiry-questions { grid-template-columns: 1fr; gap: 9px; }
+  .inquiry-field select, .inquiry-field textarea { font-size: 16px; }
+  .inquiry-submit { justify-self: stretch; }
+}
