@@ -3,10 +3,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calculator,
-  TrendingUp,
   Users,
   Handshake,
-  MapPin,
   ShieldCheck,
   Cpu,
   Layers,
@@ -17,7 +15,14 @@ import {
 } from "lucide-react";
 import { site, navigation, contactHref, hasWhatsApp } from "@/config/site";
 import { Header } from "@/components/header";
-import { Logo, ContactLink, SectionLabel, WhatsAppIcon } from "@/components/shared";
+import {
+  Logo,
+  ContactLink,
+  SectionLabel,
+  WhatsAppIcon,
+  ConsultingChartIcon,
+  SolidMapPinIcon,
+} from "@/components/shared";
 import { BusinessDiagnostic } from "@/components/business-diagnostic";
 import { Accordion } from "@/components/accordion";
 import { Gallery } from "@/components/gallery";
@@ -26,10 +31,10 @@ import { ServiceInquiry } from "@/components/service-inquiry";
 import { UnitCard } from "@/components/unit-card";
 
 const heroPillars = [
-  { href: "#solucoes", label: "Contabilidade Completa", icon: Calculator },
-  { href: "#diagnostico", label: "Consultoria Empresarial", icon: TrendingUp },
-  { href: "#coworking", label: "Coworking e Salas de Reunião", icon: Users },
-  { href: "#contato", label: "Suporte Especializado", icon: Handshake },
+  { href: "#solucoes", line1: "Contabilidade", line2: "Completa", icon: "calculator" as const },
+  { href: "#diagnostico", line1: "Consultoria", line2: "Empresarial", icon: "chart" as const },
+  { href: "#coworking", line1: "Coworking", line2: "e Salas de Reunião", icon: "users" as const },
+  { href: "#contato", line1: "Suporte", line2: "Especializado", icon: "handshake" as const },
 ];
 
 const brandPillars = [
@@ -71,7 +76,7 @@ export default function Home() {
       </a>
       <Header />
       <main id="conteudo">
-        {/* HERO — Deep Executive Navy + Luminous Gold Architectural Identity */}
+        {/* HERO — Full-bleed Luminous Navy & Gold Architectural Experience */}
         <section id="inicio" className="hero" tabIndex={-1} aria-labelledby="hero-title">
           <div className="hero-media" aria-hidden="true">
             <Image
@@ -79,69 +84,109 @@ export default function Home() {
               alt=""
               fill
               priority
-              sizes="(max-width: 899px) 100vw, 75vw"
+              sizes="100vw"
               className="hero-photo"
             />
-            <div className="hero-vignette" />
+            <div className="hero-atmosphere" />
+            {/* Sweeping diagonal sapphire silk sheen along the bottom-left edge */}
+            <svg
+              className="hero-left-fold"
+              viewBox="0 0 640 460"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              <defs>
+                <linearGradient id="sl-left-fold" x1="0" y1="60" x2="480" y2="460" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#072863" stopOpacity="0.62" />
+                  <stop offset="48%" stopColor="#031639" stopOpacity="0.82" />
+                  <stop offset="100%" stopColor="#010C22" stopOpacity="0.92" />
+                </linearGradient>
+                <linearGradient id="sl-left-rim" x1="0" y1="400" x2="240" y2="460" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#1B66D1" stopOpacity="0.78" />
+                  <stop offset="100%" stopColor="#1B66D1" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M0 50C170 155 370 300 640 460H0V50Z" fill="url(#sl-left-fold)" />
+              <path d="M0 398C64 420 124 440 210 460H0V398Z" fill="url(#sl-left-rim)" opacity="0.55" />
+            </svg>
           </div>
 
           <div className="container hero-inner">
             <div className="hero-copy">
               <h1 id="hero-title">
-                Sua empresa
-                <br />
+                <span className="hero-line-top">Sua empresa</span>
                 <span className="hero-gold">cresce.</span>
-                <br />
-                A <strong className="hero-brand">SL</strong> caminha
-                <br />
-                com{" "}
-                <span className="hero-underline-wrap">
-                  você.
-                  <svg className="hero-brush" viewBox="0 0 260 20" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 14.5C72 6.5 162 4 254 9.5"
-                      stroke="#F6BF2A"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M46 18C108 13.5 178 12.5 232 14.5"
-                      stroke="#F6BF2A"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      opacity="0.72"
-                    />
-                  </svg>
+                <span className="hero-line-sl">
+                  A <strong className="hero-brand">SL</strong> caminha
+                </span>
+                <span className="hero-line-end">
+                  com{" "}
+                  <span className="hero-underline-wrap">
+                    você.
+                    <svg className="hero-brush" viewBox="0 0 280 28" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="sl-brush-grad" x1="0" y1="20" x2="275" y2="8" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#E9A817" />
+                          <stop offset="45%" stopColor="#FFD34D" />
+                          <stop offset="82%" stopColor="#FFE589" />
+                          <stop offset="100%" stopColor="#F5B81F" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M4 17.5C68 8.2 162 4.4 274 9.2"
+                        stroke="url(#sl-brush-grad)"
+                        strokeWidth="5.4"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M32 23.2C96 15.8 168 12.8 242 14.2"
+                        stroke="url(#sl-brush-grad)"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        opacity="0.82"
+                      />
+                    </svg>
+                  </span>
                 </span>
               </h1>
-              <p className="hero-description">{site.tagline}</p>
+
+              <p className="hero-description">
+                Contabilidade estratégica, gestão e
+                <br className="hero-sub-break" /> espaços para conectar ideias e negócios.
+              </p>
 
               <div className="hero-actions">
-                <ContactLink className="button-gold" icon="whatsapp">
+                <ContactLink className="button-gold hero-btn-primary" icon="whatsapp">
                   Fale com a SL
                 </ContactLink>
-                <a href="#solucoes" className="button button-glass">
+                <a href="#solucoes" className="button button-glass hero-btn-secondary">
                   <span>Conheça nossas soluções</span>
-                  <ArrowRight size={17} aria-hidden="true" />
+                  <ArrowRight size={19} aria-hidden="true" />
                 </a>
               </div>
             </div>
 
             <div className="hero-bottom-bar">
               <nav className="hero-pillars" aria-label="Pilares de atuação da SL">
-                {heroPillars.map(pillar => {
-                  const Icon = pillar.icon;
-                  return (
-                    <a key={pillar.label} href={pillar.href} className="hero-pillar">
-                      <Icon size={24} strokeWidth={1.65} aria-hidden="true" />
-                      <span>{pillar.label}</span>
-                    </a>
-                  );
-                })}
+                {heroPillars.map(pillar => (
+                  <a key={pillar.line1} href={pillar.href} className="hero-pillar">
+                    <span className="hero-pillar-icon" aria-hidden="true">
+                      {pillar.icon === "calculator" ? <Calculator size={30} strokeWidth={1.6} /> : null}
+                      {pillar.icon === "chart" ? <ConsultingChartIcon size={30} /> : null}
+                      {pillar.icon === "users" ? <Users size={30} strokeWidth={1.6} /> : null}
+                      {pillar.icon === "handshake" ? <Handshake size={30} strokeWidth={1.6} /> : null}
+                    </span>
+                    <span className="hero-pillar-text">
+                      {pillar.line1}
+                      <br />
+                      {pillar.line2}
+                    </span>
+                  </a>
+                ))}
               </nav>
 
               <div className="hero-units-badge">
-                <MapPin size={26} className="hero-units-pin" aria-hidden="true" />
+                <SolidMapPinIcon width={32} height={42} />
                 <span className="hero-units-divider" aria-hidden="true" />
                 <div className="hero-units-text">
                   <span className="hero-units-kicker">Unidades:</span>
@@ -158,35 +203,79 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Sweeping Navy & Gold Architectural Curve matching brand reference */}
+          {/* Sculpted 3D Metallic Gold Ribbon + Radiant Specular Flare + Sapphire Navy Wave */}
           <svg
             className="hero-wave"
-            viewBox="0 0 1440 210"
+            viewBox="0 0 1440 285"
             preserveAspectRatio="none"
             fill="none"
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="sl-gold-ribbon" x1="520" y1="210" x2="1440" y2="10" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#D69412" />
-                <stop offset="45%" stopColor="#F6BF2A" />
-                <stop offset="78%" stopColor="#FFE58F" />
-                <stop offset="100%" stopColor="#E6A91A" />
+              <linearGradient id="sl-gold-outer" x1="590" y1="285" x2="1440" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#945708" />
+                <stop offset="22%" stopColor="#E19D1B" />
+                <stop offset="50%" stopColor="#FAD04C" />
+                <stop offset="76%" stopColor="#FFF4C2" />
+                <stop offset="92%" stopColor="#F5BD2C" />
+                <stop offset="100%" stopColor="#C48212" />
               </linearGradient>
-              <linearGradient id="sl-navy-wave" x1="720" y1="180" x2="1440" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#041536" />
-                <stop offset="100%" stopColor="#071F4D" />
+              <linearGradient id="sl-gold-bevel" x1="650" y1="285" x2="1440" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#7C4604" />
+                <stop offset="35%" stopColor="#D38C14" />
+                <stop offset="72%" stopColor="#FCE184" />
+                <stop offset="100%" stopColor="#AD6D0B" />
               </linearGradient>
+              <linearGradient id="sl-navy-wave" x1="780" y1="285" x2="1440" y2="70" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#02153B" />
+                <stop offset="55%" stopColor="#062762" />
+                <stop offset="100%" stopColor="#021130" />
+              </linearGradient>
+              <radialGradient id="sl-wave-flare-core" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1312 68) rotate(-13) scale(160 36)">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                <stop offset="28%" stopColor="#FFF3B8" stopOpacity="0.9" />
+                <stop offset="62%" stopColor="#F8C22E" stopOpacity="0.34" />
+                <stop offset="100%" stopColor="#F8C22E" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="sl-wave-flare-halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1312 68) scale(110 74)">
+                <stop offset="0%" stopColor="#FFF7D4" stopOpacity="0.85" />
+                <stop offset="45%" stopColor="#FFCB42" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="#FFCB42" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="sl-wave-flare-pin" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1308 62) rotate(-11) scale(86 18)">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                <stop offset="35%" stopColor="#FFF7D6" stopOpacity="0.88" />
+                <stop offset="70%" stopColor="#FFD24C" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#FFD24C" stopOpacity="0" />
+              </radialGradient>
             </defs>
+
+            {/* Primary broad sculpted metallic gold ribbon */}
             <path
-              d="M690 210C885 124 1140 42 1440 0V210H690Z"
-              fill="url(#sl-gold-ribbon)"
-              opacity="0.96"
+              d="M590 285C812 184 1110 74 1440 24V285H590Z"
+              fill="url(#sl-gold-outer)"
             />
+            {/* Secondary burnished gold bevel for 3D ribbon depth */}
             <path
-              d="M752 210C935 135 1175 58 1440 24V210H752Z"
+              d="M652 285C860 192 1138 92 1440 46V285H652Z"
+              fill="url(#sl-gold-bevel)"
+            />
+            {/* Deep sapphire-navy sculpted foreground wave */}
+            <path
+              d="M780 285C954 188 1175 90 1440 72V285H780Z"
               fill="url(#sl-navy-wave)"
             />
+            {/* Crisp luminous highlight rim tracing the golden crest */}
+            <path
+              d="M782 283C956 186 1176 88 1440 70"
+              stroke="#FFF6CA"
+              strokeWidth="2.8"
+              strokeOpacity="0.94"
+            />
+            {/* Radiant feathered golden-white specular gleam & elongated light streak along the crest */}
+            <ellipse className="hero-wave-flare" cx="1310" cy="64" rx="195" ry="34" transform="rotate(-11 1310 64)" fill="url(#sl-wave-flare-core)" />
+            <ellipse className="hero-wave-flare" cx="1310" cy="64" rx="112" ry="70" fill="url(#sl-wave-flare-halo)" />
+            <ellipse className="hero-wave-flare" cx="1308" cy="62" rx="88" ry="20" transform="rotate(-11 1308 62)" fill="url(#sl-wave-flare-pin)" />
           </svg>
         </section>
 
