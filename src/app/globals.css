@@ -368,3 +368,18 @@ html:has(.inquiry-dialog[open]) { overflow: hidden; }
   .inquiry-field select, .inquiry-field textarea { font-size: 16px; }
   .inquiry-submit { justify-self: stretch; }
 }
+
+/* Tema marinho apenas no bloco de abertura. */
+.hero {
+  color: #f4f6ff;
+  background: radial-gradient(ellipse at 84% 69%, #22386d 0%, transparent 65%), linear-gradient(125deg, #0a122a, #142245);
+}
+.hero .eyebrow > span { background: var(--yellow); }
+.hero h1 > span { color: var(--yellow); }
+.hero-description, .hero-location { color: #d3dbef; }
+.hero-location { border-color: var(--yellow); }
+.hero .subtle-link:hover { color: #a8bbff; }
+.hero a:focus-visible { outline-color: var(--yellow); }
+@media (max-width: 599px) {
+  .hero-location { background: #101c3ce8; padding-block: 5px; padding-right: 5px; }
+}

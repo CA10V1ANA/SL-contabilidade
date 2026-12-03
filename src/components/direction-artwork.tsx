@@ -11,7 +11,7 @@ export function DirectionArtwork() {
       <filter id="shadow" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="18" /></filter>
       <filter id="soft-shadow"><feGaussianBlur stdDeviation="9" /></filter>
     </defs>
-    <text x="228" y="385" fill="none" stroke="#123FE0" strokeWidth="1" fontFamily="Arial,sans-serif" fontSize="420" fontWeight="700" letterSpacing="-34" opacity=".58">SL</text>
+    <text x="228" y="385" fill="none" stroke="#FFFFFF" strokeWidth="1.5" fontFamily="Arial,sans-serif" fontSize="420" fontWeight="700" letterSpacing="-34" opacity=".85">SL</text>
     <ellipse cx="740" cy="485" rx="280" ry="28" fill="#10152B" opacity=".12" filter="url(#shadow)" />
     <circle cx="835" cy="267" r="83" fill="url(#yellow)" />
     <path d="M710 153L964 82L1072 139L809 216Z" fill="#F4F4F7" />
