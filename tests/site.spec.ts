@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+
 for (const width of [390, 768, 1440]) {
   test(`layout e acessibilidade em ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
@@ -8,9 +9,11 @@ for (const width of [390, 768, 1440]) {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("direção");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Sua empresa");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("cresce.");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("A SL caminha");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    for (const id of ["solucoes", "a-sl", "coworking", "duvidas", "contato"]) {
+    for (const id of ["diagnostico", "solucoes", "a-sl", "coworking", "duvidas", "contato"]) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     }
@@ -22,35 +25,78 @@ for (const width of [390, 768, 1440]) {
     expect(errors).toEqual([]);
   });
 }
-test("acordeões, galeria e destinos de contato", async ({ page }) => {
+
+test("diagnóstico interativo direciona serviço e unidade para o modal", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/#diagnostico");
+  await page.getByRole("button", { name: "Pacajus", exact: true }).click();
+  await page.getByRole("tab", { name: /Busco gestão e consultoria/ }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("Consultoria & Gestão SL");
+  await expect(page.getByRole("tabpanel")).toContainText("Unidade Pacajus");
+  await page.getByRole("button", { name: "Conversar sobre consultoria" }).click();
+  const dialog = page.getByRole("dialog", { name: "Como a SL pode apoiar sua gestão?" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByLabel(/Unidade de interesse/)).toHaveValue("Pacajus");
+  await expect(dialog.locator(".inquiry-preview")).toContainText("Unidade de interesse: Pacajus");
+  await dialog.getByRole("button", { name: "Fechar formulário" }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test("acordeões, galeria, dropdown e destinos de contato", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
+
+  // Dropdown de Soluções no cabeçalho
+  const dropdownTrigger = page.getByRole("button", { name: "Soluções" });
+  await dropdownTrigger.click();
+  await expect(dropdownTrigger).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#solutions-popover")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dropdownTrigger).toHaveAttribute("aria-expanded", "false");
+
+  // Acordeão de serviços
   const accounting = page.getByRole("button", { name: "02 Cuidar da contabilidade" });
   await accounting.click();
   await expect(accounting).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("button", { name: "Converse sobre sua contabilidade" })).toBeVisible();
   await accounting.press("Enter");
   await expect(accounting).toHaveAttribute("aria-expanded", "false");
+
+  // Acordeão de FAQ
   const faq = page.getByRole("button", { name: "Como solicitar uma proposta?" });
-  await faq.focus(); await faq.press("Space");
+  await faq.focus();
+  await faq.press("Space");
   await expect(faq).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText("Entre em contato com a SL e compartilhe")).toBeVisible();
+  await expect(page.getByText("Selecione o serviço de seu interesse")).toBeVisible();
+
+  // Galeria de coworking (abas + controles)
   await page.getByRole("button", { name: "Próxima imagem" }).click();
   await expect(page.locator(".gallery-controls")).toContainText("02 / 02");
   await page.getByRole("button", { name: "Imagem anterior" }).click();
   await expect(page.locator(".gallery-controls")).toContainText("01 / 02");
+
+  // Links internos válidos
   for (const anchor of await page.locator('a[href^="#"]').all()) {
     const href = await anchor.getAttribute("href");
     expect(await page.locator(href!).count()).toBe(1);
   }
-  await expect(page.getByRole("link", { name: "Conversar pelo WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/558533364534\?text=/);
+
+  // WhatsApp links válidos
+  await expect(page.getByRole("link", { name: "Conversar pelo WhatsApp" })).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\/558533364534\?text=/,
+  );
   for (const anchor of await page.locator('a[href*="wa.me"]').all()) {
     const url = new URL((await anchor.getAttribute("href"))!);
     expect(url.pathname).toBe("/558533364534");
     expect(url.searchParams.get("text")).toMatch(/^Olá, SL!/);
   }
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
-  for (const anchor of await page.getByRole("link", { name: "Fale com a SL", exact: true }).all()) await expect(anchor).toHaveAttribute("href", /^https:\/\/wa\.me\/558533364534\?text=/);
+  for (const anchor of await page.getByRole("link", { name: "Fale com a SL", exact: true }).all()) {
+    await expect(anchor).toHaveAttribute("href", /^https:\/\/wa\.me\/558533364534\?text=/);
+  }
 });
+
 test("menu móvel: foco, Escape, seleção e redimensionamento", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -77,8 +123,10 @@ test("menu móvel: foco, Escape, seleção e redimensionamento", async ({ page }
   await expect(dialog).not.toBeVisible();
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
 });
+
 test("movimento reduzido e conteúdo sem JavaScript", async ({ browser, page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
   expect(await page.locator("html").evaluate(el => getComputedStyle(el).scrollBehavior)).toBe("auto");
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
@@ -90,9 +138,12 @@ test("movimento reduzido e conteúdo sem JavaScript", async ({ browser, page }) 
 
 test("pins e endereços direcionam ao Maps da unidade correta", async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await context.route("https://www.google.com/maps/search/**", route => route.fulfill({
-    contentType: "text/html", body: "<title>Maps — destino de teste</title>",
-  }));
+  await context.route("https://www.google.com/maps/search/**", route =>
+    route.fulfill({
+      contentType: "text/html",
+      body: "<title>Maps — destino de teste</title>",
+    }),
+  );
   await page.goto("/#contato");
   for (const [city, address] of [
     ["Horizonte", "Av. Juvenal de Castro, 316"],
@@ -117,12 +168,42 @@ test("pins e endereços direcionam ao Maps da unidade correta", async ({ page, c
 
 test("cada serviço abre seu formulário e monta a mensagem sem disparar o envio", async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await context.route("https://wa.me/**", route => route.fulfill({ contentType: "text/html", body: "<title>WhatsApp de teste</title>" }));
+  await context.route("https://wa.me/**", route =>
+    route.fulfill({ contentType: "text/html", body: "<title>WhatsApp de teste</title>" }),
+  );
   await page.goto("/#solucoes");
   const cases = [
-    { trigger: "Vamos tirar sua ideia do papel", title: "Vamos tirar sua empresa do papel?", label: "Em que etapa você está?", value: "Já defini a atividade", summary: "Etapa" },
-    { accordion: "02 Cuidar da contabilidade", trigger: "Converse sobre sua contabilidade", title: "Que apoio contábil você precisa?", label: "Com o que podemos ajudar?", value: "Imposto de Renda", summary: "Necessidade" },
-    { accordion: "03 Conhecer o coworking", trigger: "Encontre seu próximo espaço", title: "Qual espaço funciona pra você?", label: "O que você quer consultar?", value: "Sala de reunião", summary: "Interesse" },
+    {
+      trigger: "Vamos tirar sua ideia do papel",
+      title: "Vamos tirar sua empresa do papel?",
+      label: "Em que etapa você está?",
+      value: "Já defini a atividade",
+      summary: "Etapa",
+    },
+    {
+      accordion: "02 Cuidar da contabilidade",
+      trigger: "Converse sobre sua contabilidade",
+      title: "Que apoio contábil você precisa?",
+      label: "Com o que podemos ajudar?",
+      value: "Imposto de Renda",
+      summary: "Necessidade",
+    },
+    {
+      accordion: "03 Conhecer o coworking",
+      trigger: "Encontre seu próximo espaço",
+      title: "Qual espaço funciona pra você?",
+      label: "O que você quer consultar?",
+      value: "Sala de reunião",
+      summary: "Interesse",
+    },
+    {
+      accordion: "04 Consultoria empresarial",
+      trigger: "Falar sobre consultoria empresarial",
+      title: "Como a SL pode apoiar sua gestão?",
+      label: "Qual é o foco principal?",
+      value: "Planejamento tributário",
+      summary: "Foco",
+    },
   ];
   for (const item of cases) {
     if (item.accordion) await page.getByRole("button", { name: item.accordion }).click();
