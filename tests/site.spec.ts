@@ -124,10 +124,22 @@ test("menu móvel: foco, Escape, seleção e redimensionamento", async ({ page }
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
 });
 
-test("movimento reduzido e conteúdo sem JavaScript", async ({ browser, page }) => {
+test("vídeo do hero, movimento reduzido e conteúdo sem JavaScript", async ({ browser, page }) => {
+  const responsePromise = page.waitForResponse(res => res.url().endsWith("/videos/hero-space.mp4"));
+  await page.goto("/");
+  const video = page.locator("video.hero-video");
+  await expect(video).toHaveCount(1);
+  await expect(video).toHaveAttribute("src", "/videos/hero-space.mp4");
+  await expect(video).toHaveAttribute("loop", "");
+  await expect(video).toHaveAttribute("playsinline", "");
+  const videoResponse = await responsePromise;
+  expect(videoResponse.status()).toBeLessThan(300);
+
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   expect(await page.locator("html").evaluate(el => getComputedStyle(el).scrollBehavior)).toBe("auto");
+  await expect(page.locator("video.hero-video")).toHaveCount(0);
+
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
   await staticPage.goto("http://127.0.0.1:3000");

@@ -24,6 +24,7 @@ import {
   SolidMapPinIcon,
 } from "@/components/shared";
 import { BusinessDiagnostic } from "@/components/business-diagnostic";
+import { HeroBackground } from "@/components/hero-background";
 import { Accordion } from "@/components/accordion";
 import { Gallery } from "@/components/gallery";
 import { Reveal } from "@/components/reveal";
@@ -79,14 +80,7 @@ export default function Home() {
         {/* HERO — Full-bleed Luminous Navy & Gold Architectural Experience */}
         <section id="inicio" className="hero" tabIndex={-1} aria-labelledby="hero-title">
           <div className="hero-media" aria-hidden="true">
-            <Image
-              src={site.images.hero.src}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="hero-photo"
-            />
+            <HeroBackground poster={site.images.hero.src} videoSrc="/videos/hero-space.mp4" />
             <div className="hero-atmosphere" />
             {/* Sweeping diagonal sapphire silk sheen along the bottom-left edge */}
             <svg
