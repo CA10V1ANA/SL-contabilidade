@@ -127,12 +127,16 @@ export default function Home() {
                         </linearGradient>
                       </defs>
                       <path
+                        className="hero-brush-main"
+                        pathLength={100}
                         d="M4 17.5C68 8.2 162 4.4 274 9.2"
                         stroke="url(#sl-brush-grad)"
                         strokeWidth="5.4"
                         strokeLinecap="round"
                       />
                       <path
+                        className="hero-brush-sub"
+                        pathLength={100}
                         d="M32 23.2C96 15.8 168 12.8 242 14.2"
                         stroke="url(#sl-brush-grad)"
                         strokeWidth="2.6"

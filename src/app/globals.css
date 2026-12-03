@@ -320,6 +320,7 @@ svg {
   z-index: 40;
   background: transparent;
   border-bottom: 1px solid transparent;
+  animation: hero-fade-only 420ms var(--ease-out) 80ms both;
   transition:
     background-color 220ms var(--ease-out),
     backdrop-filter 220ms var(--ease-out),
@@ -600,6 +601,8 @@ svg {
   height: 100%;
   z-index: 0;
   pointer-events: none;
+  transform-origin: 72% 48%;
+  animation: hero-stage-reveal 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-photo,
@@ -625,6 +628,7 @@ svg {
 .hero-atmosphere {
   position: absolute;
   inset: 0;
+  animation: hero-scrim-settle 680ms var(--ease-out) both;
   background:
     radial-gradient(ellipse 38% 46% at 24% 28%, rgba(14, 58, 138, 0.42) 0%, transparent 72%),
     radial-gradient(circle at 60% 38%, rgba(255, 200, 61, 0.12) 0%, transparent 42%),
@@ -644,6 +648,7 @@ svg {
   width: 48%;
   height: 60%;
   pointer-events: none;
+  animation: hero-scrim-settle 720ms var(--ease-out) both;
 }
 
 .hero-inner {
@@ -660,17 +665,63 @@ svg {
 
 .hero-copy {
   max-width: 630px;
-  animation: hero-enter 520ms var(--ease-out);
 }
 
-@keyframes hero-enter {
+@keyframes hero-stage-reveal {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-scrim-settle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-fade-only {
   from {
     opacity: 0;
-    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 18px));
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes hero-lead-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-brush-draw {
+  from {
+    stroke-dashoffset: 102;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -689,6 +740,11 @@ svg {
   display: block;
 }
 
+.hero-line-top {
+  --rise: 22px;
+  animation: hero-rise 540ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
 .hero-gold {
   display: block;
   color: #ffc83d;
@@ -697,6 +753,8 @@ svg {
   line-height: 0.9;
   letter-spacing: -0.045em;
   margin-top: 0.02em;
+  transform-origin: left center;
+  animation: hero-lead-rise 580ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
   text-shadow:
     0 0 38px rgba(255, 200, 61, 0.36),
     0 0 14px rgba(255, 210, 82, 0.22),
@@ -706,6 +764,13 @@ svg {
 .hero-line-sl {
   margin-top: 0.12em;
   padding-left: 0.08em;
+  --rise: 18px;
+  animation: hero-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both;
+}
+
+.hero-line-end {
+  --rise: 16px;
+  animation: hero-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both;
 }
 
 .hero-brand {
@@ -730,6 +795,18 @@ svg {
   filter: drop-shadow(0 0 10px rgba(255, 200, 61, 0.65));
 }
 
+.hero-brush-main {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation: hero-brush-draw 420ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both;
+}
+
+.hero-brush-sub {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation: hero-brush-draw 360ms cubic-bezier(0.22, 1, 0.36, 1) 780ms both;
+}
+
 .hero-description {
   margin-top: 14px;
   max-width: 550px;
@@ -738,6 +815,8 @@ svg {
   color: #eef4ff;
   font-weight: 450;
   letter-spacing: -0.012em;
+  --rise: 12px;
+  animation: hero-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both;
 }
 
 .hero-actions {
@@ -746,6 +825,8 @@ svg {
   align-items: center;
   gap: 18px;
   margin-top: 26px;
+  --rise: 10px;
+  animation: hero-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 750ms both;
 }
 
 .hero-btn-primary {
@@ -793,6 +874,8 @@ svg {
   justify-content: space-between;
   gap: 32px;
   padding-top: 8px;
+  --rise: 8px;
+  animation: hero-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 820ms both;
 }
 
 .hero-pillars {
@@ -2561,5 +2644,9 @@ html:has(.inquiry-dialog[open]) {
   *::after {
     animation: none !important;
     transition-duration: 0s !important;
+  }
+  .hero-brush-main,
+  .hero-brush-sub {
+    stroke-dashoffset: 0 !important;
   }
 }
