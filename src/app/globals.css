@@ -588,10 +588,20 @@ svg {
 }
 
 /* =========================================
-   HERO — ARCHITECTURAL NAVY & GOLD SHOWCASE
+   HERO — SCROLL-DRIVEN ARCHITECTURAL STAGE
    ========================================= */
-.hero {
+.hero-scroll-track {
   position: relative;
+  height: 235vh;
+  min-height: 1650px;
+  background: #021331;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 785px;
   overflow: hidden;
   background: #021331;
   color: #ffffff;
@@ -608,8 +618,7 @@ svg {
   animation: hero-stage-reveal 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-photo,
-.hero-video {
+.hero-photo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -618,13 +627,18 @@ svg {
   object-position: center center;
 }
 
-.hero-video {
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
   opacity: 0;
-  transition: opacity 420ms var(--ease-out);
+  transition: opacity 280ms var(--ease-out);
   pointer-events: none;
 }
 
-.hero-video.is-ready {
+.hero-canvas.is-ready {
   opacity: 1;
 }
 
@@ -657,9 +671,10 @@ svg {
 .hero-inner {
   position: relative;
   z-index: 3;
+  height: 100%;
   min-height: 785px;
   padding-top: 116px;
-  padding-bottom: 28px;
+  padding-bottom: 34px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -988,6 +1003,33 @@ svg {
 .hero-unit-item > span {
   color: rgba(255, 200, 61, 0.72);
   font-weight: 400;
+}
+
+.hero-scrub-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-scrub-rail {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.hero-scrub-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #e5a317 0%, #ffd44d 60%, #fff2b8 100%);
+  box-shadow: 0 0 12px rgba(255, 200, 61, 0.72);
 }
 
 .hero-wave {
@@ -2373,24 +2415,40 @@ html:has(.inquiry-dialog[open]) {
   .menu-trigger {
     display: inline-flex;
   }
-  .hero-media {
-    opacity: 0.45;
+  .hero-scroll-track {
+    height: 205svh;
+    min-height: 0;
   }
-  .hero-photo,
-  .hero-video {
-    object-position: 74% center;
+  .hero {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    height: auto;
+  }
+  .hero-media {
+    opacity: 0.82;
+  }
+  .hero-photo {
+    object-position: 72% center;
   }
   .hero-atmosphere {
-    background: linear-gradient(180deg, rgba(2, 19, 49, 0.78) 0%, rgba(2, 19, 49, 0.52) 45%, #021331 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(2, 19, 49, 0.82) 0%,
+      rgba(2, 19, 49, 0.54) 36%,
+      rgba(2, 19, 49, 0.68) 72%,
+      rgba(2, 19, 49, 0.94) 100%
+    );
   }
   .hero-left-fold {
     display: none;
   }
   .hero-inner {
-    min-height: auto;
-    padding-top: 112px;
-    padding-bottom: 38px;
-    gap: 36px;
+    height: auto;
+    min-height: 100svh;
+    padding-top: 106px;
+    padding-bottom: 42px;
+    gap: 28px;
   }
   .hero-bottom-bar {
     flex-direction: column;
@@ -2651,5 +2709,16 @@ html:has(.inquiry-dialog[open]) {
   .hero-brush-main,
   .hero-brush-sub {
     stroke-dashoffset: 0 !important;
+  }
+  .hero-scroll-track {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .hero {
+    position: relative !important;
+    height: auto !important;
+  }
+  .hero-scrub-indicator {
+    display: none !important;
   }
 }

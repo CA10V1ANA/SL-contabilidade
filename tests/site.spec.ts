@@ -124,21 +124,33 @@ test("menu móvel: foco, Escape, seleção e redimensionamento", async ({ page }
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
 });
 
-test("vídeo do hero, movimento reduzido e conteúdo sem JavaScript", async ({ browser, page }) => {
-  const responsePromise = page.waitForResponse(res => res.url().endsWith("/videos/hero-space.mp4"));
+test("scroll-scrub do hero, movimento reduzido e conteúdo sem JavaScript", async ({ browser, page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const video = page.locator("video.hero-video");
-  await expect(video).toHaveCount(1);
-  await expect(video).toHaveAttribute("src", "/videos/hero-space.mp4");
-  await expect(video).toHaveAttribute("loop", "");
-  await expect(video).toHaveAttribute("playsinline", "");
-  const videoResponse = await responsePromise;
-  expect(videoResponse.status()).toBeLessThan(300);
+  const canvas = page.locator("canvas.hero-canvas");
+  await expect(canvas).toHaveCount(1);
+  await expect(canvas).toHaveClass(/is-ready/);
+  await expect(canvas).toHaveAttribute("data-frame", "0");
+
+  // Scroll through the sticky hero runway to scrub the full video sequence
+  await page.evaluate(() => {
+    const track = document.querySelector<HTMLElement>(".hero-scroll-track");
+    if (track) window.scrollTo({ top: Math.max(0, track.offsetHeight - window.innerHeight), behavior: "instant" });
+  });
+  await expect
+    .poll(async () => Number((await canvas.getAttribute("data-frame")) ?? "0"), { timeout: 5000 })
+    .toBeGreaterThanOrEqual(85);
+
+  // Scroll back to top and verify smooth rewind to frame 0
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect
+    .poll(async () => Number((await canvas.getAttribute("data-frame")) ?? "99"), { timeout: 5000 })
+    .toBeLessThanOrEqual(2);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   expect(await page.locator("html").evaluate(el => getComputedStyle(el).scrollBehavior)).toBe("auto");
-  await expect(page.locator("video.hero-video")).toHaveCount(0);
+  await expect(page.locator("canvas.hero-canvas")).toHaveCount(0);
 
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
