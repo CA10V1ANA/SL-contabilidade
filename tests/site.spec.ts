@@ -142,11 +142,24 @@ test("scroll-scrub do hero, movimento reduzido e conteúdo sem JavaScript", asyn
     .toBeGreaterThanOrEqual(85);
   expect(await page.locator("header.header").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
 
-  // Scroll back to top and verify smooth rewind to frame 0
+  // After finishing the hero track, navbar gets subtle dark tint over #diagnostico and light tint over #solucoes
+  await page.evaluate(() => {
+    const el = document.getElementById("diagnostico");
+    if (el) window.scrollTo({ top: el.offsetTop + 40, behavior: "instant" });
+  });
+  await expect(page.locator("header.header")).toHaveClass(/on-dark/);
+  await page.evaluate(() => {
+    const el = document.getElementById("solucoes");
+    if (el) window.scrollTo({ top: el.offsetTop + 40, behavior: "instant" });
+  });
+  await expect(page.locator("header.header")).toHaveClass(/on-light/);
+
+  // Scroll back to top and verify smooth rewind to frame 0 and transparent navbar again
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect
     .poll(async () => Number((await canvas.getAttribute("data-frame")) ?? "99"), { timeout: 5000 })
     .toBeLessThanOrEqual(2);
+  await expect(page.locator("header.header")).not.toHaveClass(/on-dark|on-light/);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

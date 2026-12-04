@@ -11,10 +11,11 @@ const solutionShortcuts = [
   { href: "#coworking", title: "Coworking & Salas", desc: "Endereço fiscal e salas executivas em Horizonte e Pacajus", icon: Building2 },
 ];
 
+type HeaderSurface = "hero" | "dark" | "light";
 const lightSectionIds = ["solucoes", "a-sl", "duvidas", "contato"];
 
 export function Header() {
-  const [overLight, setOverLight] = useState(false);
+  const [surface, setSurface] = useState<HeaderSurface>("hero");
   const [open, setOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -25,6 +26,11 @@ export function Header() {
     let rafId = 0;
     const syncSurface = () => {
       rafId = 0;
+      const heroTrack = document.getElementById("inicio");
+      if (heroTrack && heroTrack.getBoundingClientRect().bottom > 88) {
+        setSurface("hero");
+        return;
+      }
       const probeY = 44;
       const onLightSection = lightSectionIds.some(id => {
         const el = document.getElementById(id);
@@ -32,7 +38,7 @@ export function Header() {
         const rect = el.getBoundingClientRect();
         return rect.top <= probeY && rect.bottom > probeY;
       });
-      setOverLight(onLightSection);
+      setSurface(onLightSection ? "light" : "dark");
     };
     const onScroll = () => {
       if (!rafId) rafId = window.requestAnimationFrame(syncSurface);
@@ -93,11 +99,12 @@ export function Header() {
 
   const waHref = contactHref();
   const waExternal = waHref.startsWith("http");
+  const headerClass = surface === "light" ? "header on-light" : surface === "dark" ? "header on-dark" : "header";
 
   return (
-    <header className={`header ${overLight ? "on-light" : ""}`}>
+    <header className={headerClass}>
       <div className="container header-inner">
-        <Logo variant={overLight ? "light" : "dark"} />
+        <Logo variant={surface === "light" ? "light" : "dark"} />
         <nav className="desktop-nav" aria-label="Navegação principal">
           <div className="nav-dropdown" ref={dropdownRef}>
             <button
