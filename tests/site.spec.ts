@@ -140,6 +140,7 @@ test("scroll-scrub do hero, movimento reduzido e conteúdo sem JavaScript", asyn
   await expect
     .poll(async () => Number((await canvas.getAttribute("data-frame")) ?? "0"), { timeout: 5000 })
     .toBeGreaterThanOrEqual(85);
+  expect(await page.locator("header.header").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
 
   // Scroll back to top and verify smooth rewind to frame 0
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));

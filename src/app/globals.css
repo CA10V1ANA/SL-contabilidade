@@ -313,7 +313,7 @@ svg {
 }
 
 /* =========================================
-   HEADER — SEAMLESS FLOATING EXECUTIVE NAVY
+   HEADER — ALWAYS TRANSPARENT OVER DARK/HERO
    ========================================= */
 .header {
   position: fixed;
@@ -327,40 +327,20 @@ svg {
   transition:
     background-color 220ms var(--ease-out),
     backdrop-filter 220ms var(--ease-out),
-    box-shadow 220ms var(--ease-out),
     border-color 220ms var(--ease-out);
 }
 
-.header.compact {
-  background: rgba(2, 14, 38, 0.94);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 12px 34px rgba(1, 8, 22, 0.5);
-  border-bottom-color: rgba(246, 191, 42, 0.24);
+.header.on-light {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(8, 21, 46, 0.08);
 }
 
 .header-inner {
-  height: 100px;
+  height: 98px;
   display: flex;
   align-items: center;
   gap: 34px;
-  transition: height 220ms var(--ease-out);
-}
-
-.header.compact .header-inner {
-  height: 76px;
-}
-
-.header.compact .logo-emblem {
-  width: 48px;
-  height: 48px;
-}
-
-.header.compact .logo-divider {
-  height: 34px;
-}
-
-.header.compact .logo-caption {
-  font-size: 11px;
 }
 
 .desktop-nav {
@@ -372,6 +352,17 @@ svg {
   font-weight: 500;
   color: rgba(255, 255, 255, 0.96);
   text-shadow: 0 2px 14px rgba(2, 14, 38, 0.72);
+  transition: color 200ms var(--ease-out);
+}
+
+.header.on-light .desktop-nav {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.header.on-light .menu-trigger {
+  color: var(--ink);
+  border-color: rgba(8, 21, 46, 0.22);
 }
 
 .desktop-nav > a,
@@ -400,6 +391,10 @@ svg {
   .nav-dropdown-trigger:hover {
     color: var(--gold);
   }
+  .header.on-light .desktop-nav > a:hover,
+  .header.on-light .nav-dropdown-trigger:hover {
+    color: var(--navy-accent);
+  }
   .desktop-nav > a:hover::after {
     width: 100%;
   }
@@ -415,6 +410,10 @@ svg {
 
 .nav-dropdown-trigger.is-open {
   color: var(--gold);
+}
+
+.header.on-light .nav-dropdown-trigger.is-open {
+  color: var(--navy-accent);
 }
 
 .nav-dropdown-trigger.is-open svg {
@@ -2389,9 +2388,6 @@ html:has(.inquiry-dialog[open]) {
   }
   .header-inner {
     height: 82px;
-  }
-  .header.compact .header-inner {
-    height: 68px;
   }
   .logo-emblem {
     width: 50px;

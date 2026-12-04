@@ -11,8 +11,10 @@ const solutionShortcuts = [
   { href: "#coworking", title: "Coworking & Salas", desc: "Endereço fiscal e salas executivas em Horizonte e Pacajus", icon: Building2 },
 ];
 
+const lightSectionIds = ["solucoes", "a-sl", "duvidas", "contato"];
+
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const [overLight, setOverLight] = useState(false);
   const [open, setOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -20,10 +22,29 @@ export function Header() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let rafId = 0;
+    const syncSurface = () => {
+      rafId = 0;
+      const probeY = 44;
+      const onLightSection = lightSectionIds.some(id => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.top <= probeY && rect.bottom > probeY;
+      });
+      setOverLight(onLightSection);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncSurface);
+    };
+    syncSurface();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -74,9 +95,9 @@ export function Header() {
   const waExternal = waHref.startsWith("http");
 
   return (
-    <header className={`header ${scrolled ? "compact" : ""}`}>
+    <header className={`header ${overLight ? "on-light" : ""}`}>
       <div className="container header-inner">
-        <Logo variant="dark" />
+        <Logo variant={overLight ? "light" : "dark"} />
         <nav className="desktop-nav" aria-label="Navegação principal">
           <div className="nav-dropdown" ref={dropdownRef}>
             <button
