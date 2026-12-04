@@ -279,11 +279,14 @@ svg {
   flex-shrink: 0;
 }
 
-.logo-svg {
-  width: 96px;
-  height: 48px;
+.logo-emblem {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: contain;
   display: block;
-  filter: drop-shadow(0 0 12px rgba(255, 200, 61, 0.16));
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 14px rgba(255, 200, 61, 0.24));
   transition: width 220ms var(--ease-out), height 220ms var(--ease-out);
 }
 
@@ -347,9 +350,9 @@ svg {
   height: 76px;
 }
 
-.header.compact .logo-svg {
-  width: 72px;
-  height: 36px;
+.header.compact .logo-emblem {
+  width: 48px;
+  height: 48px;
 }
 
 .header.compact .logo-divider {
@@ -534,9 +537,9 @@ svg {
   align-items: center;
 }
 
-.mobile-menu-top .logo-svg {
-  width: 68px;
-  height: 34px;
+.mobile-menu-top .logo-emblem {
+  width: 48px;
+  height: 48px;
 }
 
 .mobile-menu-top .logo-divider {
@@ -2046,17 +2049,17 @@ main {
   padding-bottom: 30px;
 }
 
-.footer-main .logo-svg {
+.footer-main .logo-emblem {
   width: 58px;
-  height: 30px;
+  height: 58px;
 }
 
 .footer-main .logo-divider {
-  height: 28px;
+  height: 40px;
 }
 
 .footer-main .logo-caption {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .footer nav {
@@ -2128,9 +2131,9 @@ html:has(.inquiry-dialog[open]) {
   border-bottom: 4px solid var(--gold);
 }
 
-.inquiry-header .logo-svg {
-  width: 54px;
-  height: 28px;
+.inquiry-header .logo-emblem {
+  width: 44px;
+  height: 44px;
 }
 
 .inquiry-header .logo-divider {
@@ -2288,9 +2291,9 @@ html:has(.inquiry-dialog[open]) {
   .container {
     width: calc(100% - 64px);
   }
-  .logo-svg {
-    width: 80px;
-    height: 40px;
+  .logo-emblem {
+    width: 54px;
+    height: 54px;
   }
   .logo-divider {
     height: 38px;
@@ -2348,9 +2351,9 @@ html:has(.inquiry-dialog[open]) {
   .header.compact .header-inner {
     height: 68px;
   }
-  .logo-svg {
-    width: 72px;
-    height: 36px;
+  .logo-emblem {
+    width: 50px;
+    height: 50px;
   }
   .logo-divider {
     height: 34px;
@@ -2490,9 +2493,9 @@ html:has(.inquiry-dialog[open]) {
   .logo {
     gap: 11px;
   }
-  .logo-svg {
-    width: 62px;
-    height: 31px;
+  .logo-emblem {
+    width: 44px;
+    height: 44px;
   }
   .logo-divider {
     height: 28px;

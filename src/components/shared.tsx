@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { contactHref, type ContactTopic } from "@/config/site";
 
@@ -128,7 +129,14 @@ export function Logo({
 } = {}) {
   const content = (
     <>
-      <SLBrandMark variant={variant} />
+      <Image
+        src="/images/sl-logo.webp"
+        alt=""
+        width={64}
+        height={64}
+        priority
+        className="logo-emblem"
+      />
       <span className="logo-divider" aria-hidden="true" />
       <span className="logo-caption">
         Contabilidade
