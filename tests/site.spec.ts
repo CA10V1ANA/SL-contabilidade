@@ -237,6 +237,8 @@ test("cada serviço abre seu formulário e monta a mensagem sem disparar o envio
     const dialog = page.getByRole("dialog", { name: item.title });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText("Contabilidade", { exact: false }).first()).toBeVisible();
+    await expect(dialog.locator("img.logo-emblem")).toBeVisible();
+    expect(await dialog.locator("img.logo-emblem").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     const question = dialog.getByLabel(item.label, { exact: true });
     const send = dialog.getByRole("button", { name: "Continuar no WhatsApp" });
     await send.click();

@@ -2173,16 +2173,16 @@ html:has(.inquiry-dialog[open]) {
 }
 
 .inquiry-header .logo-emblem {
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
 }
 
 .inquiry-header .logo-divider {
-  height: 26px;
+  height: 36px;
 }
 
 .inquiry-header .logo-caption {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .inquiry-close {

@@ -56,39 +56,6 @@ export function SolidMapPinIcon({ width = 34, height = 44 }: { width?: number; h
   );
 }
 
-export function SLBrandMark({ variant = "dark" }: { variant?: "dark" | "light" }) {
-  const letterFill = variant === "dark" ? "#FFFFFF" : "#06183B";
-  return (
-    <svg className="logo-svg" viewBox="0 0 116 58" fill="none" aria-hidden="true">
-      {/* Bold dynamic italic SL monogram */}
-      <path
-        d="M6.5 44.6c3.2 4 8.6 6 15.5 6 10.2 0 17.5-5 19-13.2 1.2-6.9-2.8-10.9-11.4-12.9l-4.7-1.1c-3.8-.9-5.2-2.1-4.8-4.5.4-2.5 2.9-4.1 6.9-4.1 4 0 7.2 1.4 9.7 3.8l6.3-8.1c-3.7-3.3-8.9-5.3-15.6-5.3-10.1 0-17.4 5.1-18.8 13.1-1.1 6.8 3 10.7 11.2 12.7l4.9 1.1c3.8.9 5.2 2.1 4.8 4.6-.5 2.7-3 4.3-7.3 4.3-4.6 0-8.5-1.9-11.2-5L6.5 44.6Z"
-        fill={letterFill}
-      />
-      <path
-        d="M44.2 50h29l1.8-10.1H57.3L63.5 6.4H51.6L44.2 50Z"
-        fill={letterFill}
-      />
-      {/* Sculpted gold growth fin curving dynamically up-right */}
-      <path
-        d="M59.5 38.5C72.5 29.8 84 18 99.5 5.8c.2 12.5-6.2 23.8-18.8 31.2-4.6 2.7-9.6 4.4-15.4 5.1"
-        stroke="#FFC83D"
-        strokeWidth="4.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Internal mini rising bars inside the growth wing */}
-      <rect x="70.5" y="24.5" width="3.8" height="8" rx="0.9" fill="#FFC83D" />
-      <rect x="76.2" y="19.5" width="3.8" height="13" rx="0.9" fill="#FFC83D" />
-      <rect x="81.9" y="14" width="3.8" height="18.5" rx="0.9" fill="#FFC83D" />
-      {/* 3 crisp rising bars at lower-right */}
-      <rect x="88" y="40" width="5.2" height="10" rx="1.1" fill="#FFC83D" />
-      <rect x="95.4" y="34" width="5.2" height="16" rx="1.1" fill="#FFC83D" />
-      <rect x="102.8" y="26.5" width="5.2" height="23.5" rx="1.1" fill="#FFC83D" />
-    </svg>
-  );
-}
-
 export function ContactLink({
   children = "Fale com a SL",
   topic = "general",
