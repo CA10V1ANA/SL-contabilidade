@@ -27,9 +27,15 @@ export function Header() {
     const syncSurface = () => {
       rafId = 0;
       const heroTrack = document.getElementById("inicio");
-      if (heroTrack && heroTrack.getBoundingClientRect().bottom > 88) {
-        setSurface("hero");
-        return;
+      const heroStage = heroTrack?.querySelector<HTMLElement>(".hero");
+      if (heroTrack && heroStage) {
+        const trackRect = heroTrack.getBoundingClientRect();
+        const stageRect = heroStage.getBoundingClientRect();
+        const stillScrubbingHero = stageRect.top >= -4 && trackRect.bottom > stageRect.height + 6;
+        if (stillScrubbingHero) {
+          setSurface("hero");
+          return;
+        }
       }
       const probeY = 44;
       const onLightSection = lightSectionIds.some(id => {

@@ -132,7 +132,17 @@ test("scroll-scrub do hero, movimento reduzido e conteúdo sem JavaScript", asyn
   await expect(canvas).toHaveClass(/is-ready/);
   await expect(canvas).toHaveAttribute("data-frame", "0");
 
-  // Scroll through the sticky hero runway to scrub the full video sequence
+  // Mid-way through the sticky hero runway: sequence advances and navbar stays 100% transparent
+  await page.evaluate(() => {
+    const track = document.querySelector<HTMLElement>(".hero-scroll-track");
+    if (track) window.scrollTo({ top: Math.round((track.offsetHeight - window.innerHeight) * 0.5), behavior: "instant" });
+  });
+  await expect
+    .poll(async () => Number((await canvas.getAttribute("data-frame")) ?? "0"), { timeout: 5000 })
+    .toBeGreaterThanOrEqual(35);
+  expect(await page.locator("header.header").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+
+  // Upon finishing the hero scroll runway (100%), navbar immediately gets frosted dark coloration
   await page.evaluate(() => {
     const track = document.querySelector<HTMLElement>(".hero-scroll-track");
     if (track) window.scrollTo({ top: Math.max(0, track.offsetHeight - window.innerHeight), behavior: "instant" });
@@ -140,14 +150,9 @@ test("scroll-scrub do hero, movimento reduzido e conteúdo sem JavaScript", asyn
   await expect
     .poll(async () => Number((await canvas.getAttribute("data-frame")) ?? "0"), { timeout: 5000 })
     .toBeGreaterThanOrEqual(85);
-  expect(await page.locator("header.header").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
-
-  // After finishing the hero track, navbar gets subtle dark tint over #diagnostico and light tint over #solucoes
-  await page.evaluate(() => {
-    const el = document.getElementById("diagnostico");
-    if (el) window.scrollTo({ top: el.offsetTop + 40, behavior: "instant" });
-  });
   await expect(page.locator("header.header")).toHaveClass(/on-dark/);
+
+  // Light sections below switch smoothly to on-light
   await page.evaluate(() => {
     const el = document.getElementById("solucoes");
     if (el) window.scrollTo({ top: el.offsetTop + 40, behavior: "instant" });
