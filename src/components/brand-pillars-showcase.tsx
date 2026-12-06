@@ -1,23 +1,36 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { BrandPillarSlide } from "@/config/site";
 import { SectionLabel } from "@/components/shared";
 
 const SWIPE_THRESHOLD = 48;
+const AUTOPLAY_MS = 5500;
 
 export function BrandPillarsShowcase({ slides }: { slides: BrandPillarSlide[] }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [paused, setPaused] = useState(false);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const reduced = useReducedMotion();
 
-  if (!slides.length) return null;
-
   const total = slides.length;
+
+  useEffect(() => {
+    if (total <= 1 || reduced || paused) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      setDirection(1);
+      setIndex(prev => (prev + 1) % total);
+    }, AUTOPLAY_MS);
+    return () => window.clearInterval(timer);
+  }, [total, reduced, paused, index]);
+
+  if (!total) return null;
+
   const current = slides[index];
 
   const goTo = (nextIndex: number, dir?: 1 | -1) => {
@@ -83,8 +96,8 @@ export function BrandPillarsShowcase({ slides }: { slides: BrandPillarSlide[] })
               scale: reduced ? 1 : active ? 1 : 1.03,
             }}
             transition={{
-              opacity: { duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] },
-              scale: { duration: reduced ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: reduced ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: reduced ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] },
             }}
             style={{ zIndex: active ? 1 : 0 }}
           >
@@ -122,19 +135,26 @@ export function BrandPillarsShowcase({ slides }: { slides: BrandPillarSlide[] })
               </motion.div>
             </AnimatePresence>
           </div>
-
-          <div className="pillars-controls">
-            <button type="button" aria-label="Pilar anterior" onClick={goPrev}>
-              <ArrowLeft size={20} aria-hidden="true" />
-            </button>
-            <span className="pillars-counter" aria-live="polite" aria-atomic="true">
-              {current.number} / 0{total}
-            </span>
-            <button type="button" aria-label="Próximo pilar" onClick={goNext}>
-              <ArrowRight size={20} aria-hidden="true" />
-            </button>
-          </div>
         </div>
+      </div>
+
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {current.number} de 0{total}: {current.title}
+      </span>
+
+      <div
+        className="about-arrows"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <button type="button" aria-label="Pilar anterior" onClick={goPrev}>
+          <ArrowLeft size={22} strokeWidth={1.65} aria-hidden="true" />
+        </button>
+        <button type="button" aria-label="Próximo pilar" onClick={goNext}>
+          <ArrowRight size={22} strokeWidth={1.65} aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

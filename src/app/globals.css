@@ -1484,12 +1484,13 @@ main {
 .about {
   padding: 0;
   background: var(--navy-950);
+  scroll-margin-top: -92px;
 }
 
 .about-showcase {
   position: relative;
   width: 100%;
-  min-height: clamp(580px, 84svh, 840px);
+  min-height: max(100svh, 760px);
   overflow: hidden;
   background: var(--navy-950);
   display: flex;
@@ -1517,9 +1518,9 @@ main {
   background:
     linear-gradient(
       180deg,
-      rgba(3, 14, 36, 0.42) 0%,
-      rgba(3, 14, 36, 0.05) 26%,
-      rgba(3, 14, 36, 0.14) 52%,
+      rgba(3, 14, 36, 0.56) 0%,
+      rgba(3, 14, 36, 0.14) 22%,
+      rgba(3, 14, 36, 0.08) 54%,
       rgba(3, 14, 36, 0.88) 100%
     ),
     linear-gradient(
@@ -1537,7 +1538,7 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-block: 56px 56px;
+  padding-block: 124px 68px;
 }
 
 .about-top {
@@ -1553,8 +1554,8 @@ main {
 }
 
 .about-copy-wrap {
-  max-width: 600px;
-  min-height: 148px;
+  max-width: 620px;
+  min-height: 152px;
   display: flex;
   align-items: flex-end;
 }
@@ -1565,8 +1566,8 @@ main {
 }
 
 .about-copy-block h2 {
-  margin: 0 0 12px;
-  font-size: clamp(34px, 4.2vw, 58px);
+  margin: 0 0 14px;
+  font-size: clamp(36px, 4.4vw, 62px);
   line-height: 1.04;
   letter-spacing: -0.025em;
   color: #ffffff;
@@ -1574,65 +1575,51 @@ main {
 
 .about-copy-block p {
   margin: 0;
-  font-size: clamp(16px, 1.3vw, 18.5px);
+  font-size: clamp(16.5px, 1.35vw, 19px);
   line-height: 1.58;
   color: rgba(240, 245, 255, 0.94);
   max-width: 46ch;
 }
 
-.pillars-controls {
+.about-arrows {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px;
-  border-radius: 999px;
-  background: rgba(3, 14, 36, 0.74);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  flex-shrink: 0;
+  gap: 4px;
 }
 
-.pillars-controls button {
-  width: 48px;
-  height: 48px;
+.about-arrows button {
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.86);
   display: grid;
   place-items: center;
   transition:
-    background-color 180ms var(--ease-out),
-    border-color 180ms var(--ease-out),
     color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
     transform 140ms var(--ease-out);
 }
 
-.pillars-controls button:active {
-  transform: scale(0.95);
+.about-arrows button:active {
+  transform: scale(0.92);
 }
 
-.pillars-controls button:focus-visible {
+.about-arrows button:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 
 @media (hover: hover) {
-  .pillars-controls button:hover {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--navy-950);
+  .about-arrows button:hover {
+    color: var(--gold-bright);
+    background: rgba(255, 255, 255, 0.09);
   }
-}
-
-.pillars-counter {
-  min-width: 60px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-  color: #ffffff;
 }
 
 /* =========================================
@@ -2418,7 +2405,7 @@ html:has(.inquiry-dialog[open]) {
     padding-left: 28px;
   }
   .about-showcase {
-    min-height: 540px;
+    min-height: max(100svh, 680px);
   }
   .coworking-grid {
     grid-template-columns: 1fr;
@@ -2543,13 +2530,13 @@ html:has(.inquiry-dialog[open]) {
     padding-left: 0;
   }
   .about-showcase {
-    min-height: 520px;
+    min-height: 100svh;
   }
   .about-bg-slide img {
     object-position: 68% center;
   }
   .about-inner {
-    padding-block: 44px 40px;
+    padding-block: 108px 76px;
   }
   .about-bottom {
     flex-direction: column;
@@ -2667,22 +2654,29 @@ html:has(.inquiry-dialog[open]) {
   .accordion-body {
     padding: 0 0 22px 0;
   }
+  .about {
+    scroll-margin-top: -80px;
+  }
   .about-showcase {
-    min-height: 500px;
+    min-height: 100svh;
   }
   .about-inner {
-    padding-block: 36px 34px;
+    padding-block: 98px 86px;
   }
   .about-copy-wrap {
     min-height: 132px;
   }
   .about-copy-block h2 {
-    font-size: 30px;
+    font-size: 32px;
   }
   .about-copy-block p {
-    font-size: 15px;
+    font-size: 15.5px;
   }
-  .pillars-controls button {
+  .about-arrows {
+    right: 14px;
+    bottom: 16px;
+  }
+  .about-arrows button {
     width: 44px;
     height: 44px;
   }

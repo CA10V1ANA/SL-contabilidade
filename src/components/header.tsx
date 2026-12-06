@@ -12,6 +12,7 @@ const solutionShortcuts = [
 ];
 
 type HeaderSurface = "hero" | "dark" | "light";
+const transparentSectionIds = ["a-sl"];
 const lightSectionIds = ["solucoes", "duvidas", "contato"];
 
 export function Header() {
@@ -38,6 +39,16 @@ export function Header() {
         }
       }
       const probeY = 44;
+      const onTransparentSection = transparentSectionIds.some(id => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.top <= probeY && rect.bottom > probeY;
+      });
+      if (onTransparentSection) {
+        setSurface("hero");
+        return;
+      }
       const onLightSection = lightSectionIds.some(id => {
         const el = document.getElementById(id);
         if (!el) return false;

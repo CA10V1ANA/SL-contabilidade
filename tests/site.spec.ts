@@ -69,18 +69,27 @@ test("acordeões, galeria, dropdown e destinos de contato", async ({ page }) => 
   await expect(faq).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText("Selecione o serviço de seu interesse")).toBeVisible();
 
-  // Vitrine de pilares 02 / A SL (foto de fundo + setas)
+  // Vitrine de pilares 02 / A SL (foto em tela cheia + setas minimalistas + navbar transparente)
   const pillarsSection = page.locator("#a-sl");
-  await expect(pillarsSection.locator(".pillars-counter")).toContainText("01 / 04");
+  await pillarsSection.scrollIntoViewIfNeeded();
   await expect(pillarsSection.getByRole("heading", { level: 2, name: "Contabilidade estratégica" })).toBeVisible();
   await pillarsSection.getByRole("button", { name: "Próximo pilar" }).click();
-  await expect(pillarsSection.locator(".pillars-counter")).toContainText("02 / 04");
   await expect(pillarsSection.getByRole("heading", { level: 2, name: "Rotina moderna e ágil" })).toBeVisible();
   await pillarsSection.getByRole("button", { name: "Próximo pilar" }).click();
-  await expect(pillarsSection.locator(".pillars-counter")).toContainText("03 / 04");
   await expect(pillarsSection.getByRole("heading", { level: 2, name: "Gestão & estrutura juntos" })).toBeVisible();
   await pillarsSection.getByRole("button", { name: "Pilar anterior" }).click();
-  await expect(pillarsSection.locator(".pillars-counter")).toContainText("02 / 04");
+  await expect(pillarsSection.getByRole("heading", { level: 2, name: "Rotina moderna e ágil" })).toBeVisible();
+
+  await page.evaluate(() => {
+    const el = document.getElementById("a-sl");
+    if (el) window.scrollTo({ top: el.offsetTop + 10, behavior: "instant" });
+  });
+  await expect(page.locator("header.header")).not.toHaveClass(/on-dark|on-light/);
+  await page.evaluate(() => {
+    const el = document.getElementById("coworking");
+    if (el) window.scrollTo({ top: el.offsetTop + 10, behavior: "instant" });
+  });
+  await expect(page.locator("header.header")).toHaveClass(/on-dark/);
 
   // Galeria de coworking (abas + controles)
   await page.getByRole("button", { name: "Próxima imagem" }).click();
