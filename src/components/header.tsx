@@ -12,7 +12,7 @@ const solutionShortcuts = [
 ];
 
 type HeaderSurface = "hero" | "dark" | "light";
-const lightSectionIds = ["solucoes", "a-sl", "duvidas", "contato"];
+const lightSectionIds = ["solucoes", "duvidas", "contato"];
 
 export function Header() {
   const [surface, setSurface] = useState<HeaderSurface>("hero");

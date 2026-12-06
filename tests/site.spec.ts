@@ -69,17 +69,18 @@ test("acordeões, galeria, dropdown e destinos de contato", async ({ page }) => 
   await expect(faq).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText("Selecione o serviço de seu interesse")).toBeVisible();
 
-  // Vitrine de pilares 02 / A SL (setas + navegação direta)
+  // Vitrine de pilares 02 / A SL (foto de fundo + setas)
   const pillarsSection = page.locator("#a-sl");
   await expect(pillarsSection.locator(".pillars-counter")).toContainText("01 / 04");
-  await expect(pillarsSection.getByRole("heading", { level: 3, name: "Contabilidade estratégica" })).toBeVisible();
+  await expect(pillarsSection.getByRole("heading", { level: 2, name: "Contabilidade estratégica" })).toBeVisible();
   await pillarsSection.getByRole("button", { name: "Próximo pilar" }).click();
   await expect(pillarsSection.locator(".pillars-counter")).toContainText("02 / 04");
-  await expect(pillarsSection.getByRole("heading", { level: 3, name: "Rotina moderna e ágil" })).toBeVisible();
-  await pillarsSection.getByRole("button", { name: /Proximidade real/ }).click();
-  await expect(pillarsSection.locator(".pillars-counter")).toContainText("04 / 04");
-  await pillarsSection.getByRole("button", { name: "Pilar anterior" }).click();
+  await expect(pillarsSection.getByRole("heading", { level: 2, name: "Rotina moderna e ágil" })).toBeVisible();
+  await pillarsSection.getByRole("button", { name: "Próximo pilar" }).click();
   await expect(pillarsSection.locator(".pillars-counter")).toContainText("03 / 04");
+  await expect(pillarsSection.getByRole("heading", { level: 2, name: "Gestão & estrutura juntos" })).toBeVisible();
+  await pillarsSection.getByRole("button", { name: "Pilar anterior" }).click();
+  await expect(pillarsSection.locator(".pillars-counter")).toContainText("02 / 04");
 
   // Galeria de coworking (abas + controles)
   await page.getByRole("button", { name: "Próxima imagem" }).click();

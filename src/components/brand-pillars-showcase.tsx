@@ -3,15 +3,9 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Compass, Cpu, Layers, ShieldCheck } from "lucide-react";
-import type { BrandPillarIcon, BrandPillarSlide } from "@/config/site";
-
-const iconMap: Record<BrandPillarIcon, typeof Compass> = {
-  compass: Compass,
-  cpu: Cpu,
-  layers: Layers,
-  shield: ShieldCheck,
-};
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { BrandPillarSlide } from "@/config/site";
+import { SectionLabel } from "@/components/shared";
 
 const SWIPE_THRESHOLD = 48;
 
@@ -25,7 +19,6 @@ export function BrandPillarsShowcase({ slides }: { slides: BrandPillarSlide[] })
 
   const total = slides.length;
   const current = slides[index];
-  const CurrentIcon = iconMap[current.icon];
 
   const goTo = (nextIndex: number, dir?: 1 | -1) => {
     const normalized = (nextIndex + total) % total;
@@ -65,76 +58,66 @@ export function BrandPillarsShowcase({ slides }: { slides: BrandPillarSlide[] })
 
   return (
     <div
-      className="pillars-showcase"
+      className="about-showcase"
       role="region"
       aria-roledescription="carrossel"
-      aria-label="Pilares da marca SL Contabilidade"
+      aria-label="02 / A SL — Pilares da marca"
       onKeyDown={handleKeyDown}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => {
+        pointerStart.current = null;
+      }}
     >
-      <div
-        className="pillars-stage"
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={() => {
-          pointerStart.current = null;
-        }}
-      >
-        {/* Stacked full-bleed photographic frames for flicker-free crossfade */}
-        {slides.map((slide, slideIndex) => {
-          const active = slideIndex === index;
-          return (
-            <motion.div
-              key={slide.id}
-              className="pillars-slide-media"
-              aria-hidden={!active}
-              initial={false}
-              animate={{
-                opacity: active ? 1 : 0,
-                scale: reduced ? 1 : active ? 1 : 1.035,
-              }}
-              transition={{
-                opacity: { duration: reduced ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] },
-              }}
-              style={{ zIndex: active ? 1 : 0 }}
-            >
-              <Image
-                src={slide.image.src}
-                alt={active ? slide.image.alt : ""}
-                fill
-                sizes="(max-width: 899px) 100vw, 1280px"
-                priority={slideIndex === 0}
-              />
-            </motion.div>
-          );
-        })}
+      {/* Full-bleed background photos */}
+      {slides.map((slide, slideIndex) => {
+        const active = slideIndex === index;
+        return (
+          <motion.div
+            key={slide.id}
+            className="about-bg-slide"
+            aria-hidden={!active}
+            initial={false}
+            animate={{
+              opacity: active ? 1 : 0,
+              scale: reduced ? 1 : active ? 1 : 1.03,
+            }}
+            transition={{
+              opacity: { duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: reduced ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] },
+            }}
+            style={{ zIndex: active ? 1 : 0 }}
+          >
+            <Image
+              src={slide.image.src}
+              alt={active ? slide.image.alt : ""}
+              fill
+              sizes="100vw"
+              priority={slideIndex === 0}
+            />
+          </motion.div>
+        );
+      })}
 
-        <div className="pillars-scrim" aria-hidden="true" />
+      <div className="about-scrim" aria-hidden="true" />
 
-        <div className="pillars-top-meta">
-          <span className="pillars-caption">{current.image.caption}</span>
+      <div className="container about-inner">
+        <div className="about-top">
+          <SectionLabel light>02 / A SL</SectionLabel>
         </div>
 
-        <div className="pillars-overlay-bar">
-          <div className="pillars-overlay-copy-wrap">
+        <div className="about-bottom">
+          <div className="about-copy-wrap">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={current.id}
-                className="pillars-overlay-copy"
-                initial={reduced ? { opacity: 1 } : { opacity: 0, x: direction * 18 }}
+                className="about-copy-block"
+                initial={reduced ? { opacity: 1 } : { opacity: 0, x: direction * 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={reduced ? { opacity: 1 } : { opacity: 0, x: direction * -14 }}
-                transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+                exit={reduced ? { opacity: 1 } : { opacity: 0, x: direction * -16 }}
+                transition={{ duration: reduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="pillars-kicker">
-                  <span className="pillars-kicker-icon" aria-hidden="true">
-                    <CurrentIcon size={16} />
-                  </span>
-                  <span>
-                    {current.number} · Diferencial SL
-                  </span>
-                </div>
-                <h3>{current.title}</h3>
+                <h2 id="about-title">{current.title}</h2>
                 <p>{current.text}</p>
               </motion.div>
             </AnimatePresence>
@@ -152,36 +135,6 @@ export function BrandPillarsShowcase({ slides }: { slides: BrandPillarSlide[] })
             </button>
           </div>
         </div>
-      </div>
-
-      <div className="pillars-nav" role="group" aria-label="Selecionar pilar da SL">
-        {slides.map((slide, slideIndex) => {
-          const active = slideIndex === index;
-          const Icon = iconMap[slide.icon];
-          return (
-            <button
-              key={slide.id}
-              type="button"
-              className={`pillars-nav-item ${active ? "is-active" : ""}`}
-              aria-pressed={active}
-              onClick={() => goTo(slideIndex)}
-            >
-              <span className="pillars-nav-head">
-                <span className="pillars-nav-number">{slide.number}</span>
-                <Icon size={16} className="pillars-nav-icon" aria-hidden="true" />
-              </span>
-              <span className="pillars-nav-title">{slide.title}</span>
-              {active ? (
-                <motion.span
-                  layoutId={reduced ? undefined : "pillars-active-bar"}
-                  className="pillars-nav-indicator"
-                  aria-hidden="true"
-                  transition={{ duration: reduced ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-                />
-              ) : null}
-            </button>
-          );
-        })}
       </div>
     </div>
   );

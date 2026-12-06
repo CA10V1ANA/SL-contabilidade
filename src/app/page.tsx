@@ -203,31 +203,9 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* 02 / A SL — Full-Width Photographic Brand Pillars Showcase */}
+        {/* 02 / A SL — Full-Bleed Background Photo Showcase */}
         <section id="a-sl" className="about" tabIndex={-1} aria-labelledby="about-title">
-          <div className="container">
-            <Reveal className="about-header">
-              <div className="about-header-main">
-                <SectionLabel>02 / A SL</SectionLabel>
-                <h2 id="about-title">
-                  Marca moderna. <span className="navy-accent">Gestão estratégica.</span>
-                </h2>
-              </div>
-              <div className="about-header-aside">
-                <p className="about-lead">
-                  A SL vai além do escritório tradicional: reúne inteligência contábil, visão empresarial e espaços
-                  corporativos para quem empreende e constrói negócios sólidos.
-                </p>
-                <ContactLink className="button-navy" icon="arrow">
-                  Conheça a SL de perto
-                </ContactLink>
-              </div>
-            </Reveal>
-
-            <Reveal>
-              <BrandPillarsShowcase slides={site.images.pillars} />
-            </Reveal>
-          </div>
+          <BrandPillarsShowcase slides={site.images.pillars} />
         </section>
 
         {/* 03 / COWORKING — Executive Spaces Interactive Showcase */}
