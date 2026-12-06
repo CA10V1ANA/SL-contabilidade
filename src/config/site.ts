@@ -12,6 +12,15 @@ export type DiagnosticTrack = {
   deliverables: string[];
   ctaLabel: string;
 };
+export type BrandPillarIcon = "compass" | "cpu" | "layers" | "shield";
+export type BrandPillarSlide = {
+  id: string;
+  number: string;
+  icon: BrandPillarIcon;
+  title: string;
+  text: string;
+  image: SiteImage;
+};
 export type SiteConfig = {
   name: string;
   tagline: string;
@@ -21,7 +30,7 @@ export type SiteConfig = {
   units: Unit[];
   services: Service[];
   diagnosticTracks: DiagnosticTrack[];
-  images: { hero: SiteImage; about: SiteImage; coworking: SiteImage[] };
+  images: { hero: SiteImage; pillars: BrandPillarSlide[]; coworking: SiteImage[] };
   faq: { question: string; answer: string }[];
 };
 
@@ -123,14 +132,68 @@ export const site: SiteConfig = {
       caption: "Imagem conceitual · identidade SL Contabilidade & Coworking",
       source: "SL Contabilidade & Coworking",
     },
-    about: {
-      src: "/images/advisory.webp",
-      alt: "Profissionais em reunião estratégica de gestão e contabilidade em sala executiva moderna, em fotografia ilustrativa",
-      width: 1200,
-      height: 896,
-      caption: "Imagem ilustrativa · não representa a equipe da SL",
-      source: "SL Contabilidade & Coworking",
-    },
+    pillars: [
+      {
+        id: "contabilidade-estrategica",
+        number: "01",
+        icon: "compass",
+        title: "Contabilidade estratégica",
+        text: "Leitura clara dos números para orientar decisões seguras em cada fase da empresa.",
+        image: {
+          src: "/images/sl-contabilidade-estrategica.webp",
+          alt: "Consultor financeiro e empresários analisando indicadores estratégicos em notebook em sala executiva moderna com detalhes azul-marinho e iluminação dourada",
+          width: 1024,
+          height: 571,
+          caption: "Imagem ilustrativa · identidade SL Contabilidade & Coworking",
+          source: "SL Contabilidade & Coworking",
+        },
+      },
+      {
+        id: "rotina-moderna",
+        number: "02",
+        icon: "cpu",
+        title: "Rotina moderna e ágil",
+        text: "Processos digitais integrados e triagem rápida pelo WhatsApp, sem burocracia desnecessária.",
+        image: {
+          src: "/images/sl-rotina-moderna.webp",
+          alt: "Empreendedor moderno trabalhando com agilidade em notebook e smartphone em estação executiva contemporânea com acabamento azul-marinho e frisos dourados",
+          width: 1024,
+          height: 571,
+          caption: "Imagem ilustrativa · identidade SL Contabilidade & Coworking",
+          source: "SL Contabilidade & Coworking",
+        },
+      },
+      {
+        id: "gestao-estrutura",
+        number: "03",
+        icon: "layers",
+        title: "Gestão & estrutura juntos",
+        text: "Contabilidade, consultoria empresarial e ambientes executivos sob a mesma marca.",
+        image: {
+          src: "/images/sl-gestao-estrutura.webp",
+          alt: "Sala executiva e ambiente corporativo integrado em vidro com luminárias douradas, painéis azul-marinho e profissionais reunidos",
+          width: 1024,
+          height: 571,
+          caption: "Imagem ilustrativa · identidade SL Contabilidade & Coworking",
+          source: "SL Contabilidade & Coworking",
+        },
+      },
+      {
+        id: "proximidade-real",
+        number: "04",
+        icon: "shield",
+        title: "Proximidade real",
+        text: "Atendimento consultivo com presença física em Horizonte e Pacajus.",
+        image: {
+          src: "/images/sl-proximidade-real.webp",
+          alt: "Consultor e cliente em conversa acolhedora e consultiva à mesa em lounge executivo moderno com café e caderno de anotações",
+          width: 1024,
+          height: 571,
+          caption: "Imagem ilustrativa · identidade SL Contabilidade & Coworking",
+          source: "SL Contabilidade & Coworking",
+        },
+      },
+    ],
     coworking: [
       {
         src: "/images/coworking-suite.webp",

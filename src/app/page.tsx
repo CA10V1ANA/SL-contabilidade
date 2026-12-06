@@ -1,14 +1,9 @@
-import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
   Calculator,
   Users,
   Handshake,
-  ShieldCheck,
-  Cpu,
-  Layers,
-  Compass,
   Building2,
   Wifi,
   Briefcase,
@@ -23,6 +18,7 @@ import {
   ConsultingChartIcon,
   SolidMapPinIcon,
 } from "@/components/shared";
+import { BrandPillarsShowcase } from "@/components/brand-pillars-showcase";
 import { BusinessDiagnostic } from "@/components/business-diagnostic";
 import { HeroScrollScrubber } from "@/components/hero-scroll-scrubber";
 import { Accordion } from "@/components/accordion";
@@ -36,29 +32,6 @@ const heroPillars = [
   { href: "#diagnostico", line1: "Consultoria", line2: "Empresarial", icon: "chart" as const },
   { href: "#coworking", line1: "Coworking", line2: "e Salas de Reunião", icon: "users" as const },
   { href: "#contato", line1: "Suporte", line2: "Especializado", icon: "handshake" as const },
-];
-
-const brandPillars = [
-  {
-    icon: Compass,
-    title: "Contabilidade estratégica",
-    text: "Leitura clara dos números para orientar decisões seguras em cada fase da empresa.",
-  },
-  {
-    icon: Cpu,
-    title: "Rotina moderna e ágil",
-    text: "Processos digitais integrados e triagem rápida pelo WhatsApp, sem burocracia desnecessária.",
-  },
-  {
-    icon: Layers,
-    title: "Gestão & estrutura juntos",
-    text: "Contabilidade, consultoria empresarial e ambientes executivos sob a mesma marca.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Proximidade real",
-    text: "Atendimento consultivo com presença física em Horizonte e Pacajus.",
-  },
 ];
 
 const coworkingHighlights = [
@@ -230,55 +203,30 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* 02 / A SL — Modern Corporate Brand Positioning */}
+        {/* 02 / A SL — Full-Width Photographic Brand Pillars Showcase */}
         <section id="a-sl" className="about" tabIndex={-1} aria-labelledby="about-title">
           <div className="container">
-            <div className="about-grid">
-              <Reveal className="about-copy">
+            <Reveal className="about-header">
+              <div className="about-header-main">
                 <SectionLabel>02 / A SL</SectionLabel>
                 <h2 id="about-title">
                   Marca moderna. <span className="navy-accent">Gestão estratégica.</span>
                 </h2>
+              </div>
+              <div className="about-header-aside">
                 <p className="about-lead">
                   A SL vai além do escritório tradicional: reúne inteligência contábil, visão empresarial e espaços
                   corporativos para quem empreende e constrói negócios sólidos.
                 </p>
-
-                <div className="brand-pillars">
-                  {brandPillars.map(item => {
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.title} className="brand-pillar-item">
-                        <span className="brand-pillar-icon" aria-hidden="true">
-                          <Icon size={18} />
-                        </span>
-                        <div>
-                          <h3>{item.title}</h3>
-                          <p>{item.text}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
                 <ContactLink className="button-navy" icon="arrow">
                   Conheça a SL de perto
                 </ContactLink>
-              </Reveal>
+              </div>
+            </Reveal>
 
-              <figure className="about-photo">
-                <Image
-                  src={site.images.about.src}
-                  alt={site.images.about.alt}
-                  fill
-                  sizes="(max-width: 899px) 100vw, 55vw"
-                />
-                <figcaption>{site.images.about.caption}</figcaption>
-                <span className="photo-corner" aria-hidden="true">
-                  <ArrowUpRight size={30} strokeWidth={2.4} />
-                </span>
-              </figure>
-            </div>
+            <Reveal>
+              <BrandPillarsShowcase slides={site.images.pillars} />
+            </Reveal>
           </div>
         </section>
 
