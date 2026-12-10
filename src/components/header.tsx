@@ -1,62 +1,93 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight, ChevronDown, Calculator, TrendingUp, Building2, Briefcase } from "lucide-react";
-import { navigation, contactHref, site } from "@/config/site";
+import { navigation, contactHref, formatIndex, site, type ServiceTopic } from "@/config/site";
 import { Logo, WhatsAppIcon } from "./shared";
 
-const solutionShortcuts = [
+const solutionShortcuts: {
+  href: string;
+  title: string;
+  desc: string;
+  icon: typeof TrendingUp;
+  serviceId?: ServiceTopic;
+}[] = [
   { href: "#diagnostico", title: "Diagnóstico Rápido SL", desc: "Descubra a trilha ideal para o momento da sua empresa", icon: TrendingUp },
-  { href: "#solucoes", title: "Contabilidade & Abertura", desc: "Abertura de CNPJ, rotina fiscal, tributária e trabalhista", icon: Calculator },
-  { href: "#solucoes", title: "Consultoria Empresarial", desc: "Gestão financeira e planejamento tributário estratégico", icon: Briefcase },
+  { href: "#solucoes", title: "Contabilidade & Abertura", desc: "Abertura de CNPJ, rotina fiscal, tributária e trabalhista", icon: Calculator, serviceId: "accounting" },
+  { href: "#solucoes", title: "Consultoria Empresarial", desc: "Gestão financeira e planejamento tributário estratégico", icon: Briefcase, serviceId: "consulting" },
   { href: "#coworking", title: "Coworking & Salas", desc: "Endereço fiscal e salas executivas em Horizonte e Pacajus", icon: Building2 },
 ];
 
 type HeaderSurface = "hero" | "dark" | "light";
 const transparentSectionIds = ["a-sl"];
 const lightSectionIds = ["solucoes", "duvidas", "contato"];
+const navSectionIds = ["solucoes", "a-sl", "coworking", "contato"] as const;
 
 export function Header() {
   const [surface, setSurface] = useState<HeaderSurface>("hero");
+  const [activeSection, setActiveSection] = useState<string>("");
   const [open, setOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let rafId = 0;
+    const heroTrack = document.getElementById("inicio");
+    const heroStage = heroTrack?.querySelector<HTMLElement>(".hero") ?? null;
+    const transparentEls = transparentSectionIds
+      .map(id => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    const lightEls = lightSectionIds
+      .map(id => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    const navEls = navSectionIds
+      .map(id => ({ id, el: document.getElementById(id) }))
+      .filter((entry): entry is { id: (typeof navSectionIds)[number]; el: HTMLElement } => !!entry.el);
+
     const syncSurface = () => {
       rafId = 0;
-      const heroTrack = document.getElementById("inicio");
-      const heroStage = heroTrack?.querySelector<HTMLElement>(".hero");
+      const probeY = 44;
+
+      let nextActive = "";
+      const wayfindingY = 160;
+      for (const entry of navEls) {
+        const rect = entry.el.getBoundingClientRect();
+        if (rect.top <= wayfindingY && rect.bottom > wayfindingY) {
+          nextActive = `#${entry.id}`;
+          break;
+        }
+      }
+      setActiveSection(prev => (prev === nextActive ? prev : nextActive));
+
       if (heroTrack && heroStage) {
         const trackRect = heroTrack.getBoundingClientRect();
         const stageRect = heroStage.getBoundingClientRect();
         const stillScrubbingHero = stageRect.top >= -4 && trackRect.bottom > stageRect.height + 6;
         if (stillScrubbingHero) {
-          setSurface("hero");
+          setSurface(prev => (prev === "hero" ? prev : "hero"));
           return;
         }
       }
-      const probeY = 44;
-      const onTransparentSection = transparentSectionIds.some(id => {
-        const el = document.getElementById(id);
-        if (!el) return false;
+
+      const onTransparentSection = transparentEls.some(el => {
         const rect = el.getBoundingClientRect();
         return rect.top <= probeY && rect.bottom > probeY;
       });
       if (onTransparentSection) {
-        setSurface("hero");
+        setSurface(prev => (prev === "hero" ? prev : "hero"));
         return;
       }
-      const onLightSection = lightSectionIds.some(id => {
-        const el = document.getElementById(id);
-        if (!el) return false;
+
+      const onLightSection = lightEls.some(el => {
         const rect = el.getBoundingClientRect();
         return rect.top <= probeY && rect.bottom > probeY;
       });
-      setSurface(onLightSection ? "light" : "dark");
+      const nextSurface: HeaderSurface = onLightSection ? "light" : "dark";
+      setSurface(prev => (prev === nextSurface ? prev : nextSurface));
     };
+
     const onScroll = () => {
       if (!rafId) rafId = window.requestAnimationFrame(syncSurface);
     };
@@ -73,16 +104,28 @@ export function Header() {
   useEffect(() => {
     if (!dropdownOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDropdownOpen(false);
+      if (event.key === "Escape") {
+        setDropdownOpen(false);
+        dropdownTriggerRef.current?.focus();
+      }
     };
-    const onPointerDown = (event: MouseEvent) => {
+    const onPointerDown = (event: PointerEvent) => {
       if (!dropdownRef.current?.contains(event.target as Node)) setDropdownOpen(false);
     };
+    const onFocusOut = (event: FocusEvent) => {
+      const nextTarget = event.relatedTarget as Node | null;
+      if (nextTarget && !dropdownRef.current?.contains(nextTarget)) {
+        setDropdownOpen(false);
+      }
+    };
+    const node = dropdownRef.current;
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    node?.addEventListener("focusout", onFocusOut);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+      node?.removeEventListener("focusout", onFocusOut);
     };
   }, [dropdownOpen]);
 
@@ -125,8 +168,9 @@ export function Header() {
         <nav className="desktop-nav" aria-label="Navegação principal">
           <div className="nav-dropdown" ref={dropdownRef}>
             <button
+              ref={dropdownTriggerRef}
               type="button"
-              className={`nav-dropdown-trigger ${dropdownOpen ? "is-open" : ""}`}
+              className={`nav-dropdown-trigger ${dropdownOpen ? "is-open" : ""} ${activeSection === "#solucoes" ? "is-current" : ""}`}
               aria-expanded={dropdownOpen}
               aria-controls="solutions-popover"
               onClick={() => setDropdownOpen(current => !current)}
@@ -136,8 +180,10 @@ export function Header() {
             </button>
             <div
               id="solutions-popover"
-              className={`nav-popover ${dropdownOpen ? "is-visible" : ""}`}
-              hidden={!dropdownOpen}
+              className="nav-popover"
+              data-open={dropdownOpen ? "true" : "false"}
+              aria-hidden={!dropdownOpen}
+              inert={!dropdownOpen}
             >
               <div className="nav-popover-grid">
                 {solutionShortcuts.map(item => {
@@ -147,12 +193,17 @@ export function Header() {
                       key={item.title}
                       href={item.href}
                       className="nav-popover-item"
-                      onClick={() => setDropdownOpen(false)}
+                      onClick={() => {
+                        setDropdownOpen(false);
+                        if (item.serviceId) {
+                          window.dispatchEvent(new CustomEvent("sl:open-service", { detail: item.serviceId }));
+                        }
+                      }}
                     >
                       <span className="nav-popover-icon" aria-hidden="true">
                         <Icon size={18} />
                       </span>
-                      <span>
+                      <span className="nav-popover-copy">
                         <strong>{item.title}</strong>
                         <small>{item.desc}</small>
                       </span>
@@ -165,7 +216,11 @@ export function Header() {
           {navigation
             .filter(link => link.href !== "#solucoes")
             .map(link => (
-              <a key={link.href} href={link.href}>
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={activeSection === link.href ? "location" : undefined}
+              >
                 {link.label}
               </a>
             ))}
@@ -202,6 +257,9 @@ export function Header() {
         id="mobile-menu"
         className="mobile-menu"
         aria-label="Menu de navegação"
+        onClick={event => {
+          if (event.target === dialog.current) close();
+        }}
         onClose={() => {
           setOpen(false);
           trigger.current?.focus();
@@ -221,8 +279,13 @@ export function Header() {
         </div>
         <nav aria-label="Navegação móvel">
           {navigation.map((link, index) => (
-            <a key={link.href} href={link.href} onClick={() => close(link.href)}>
-              <span>0{index + 1}</span>
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={activeSection === link.href ? "location" : undefined}
+              onClick={() => close(link.href)}
+            >
+              <span>{formatIndex(index + 1)}</span>
               {link.label}
               <ArrowUpRight aria-hidden="true" />
             </a>

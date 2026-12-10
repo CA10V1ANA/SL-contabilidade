@@ -1,6 +1,6 @@
 export type ServiceTopic = "opening" | "accounting" | "coworking" | "consulting";
 export type ContactTopic = "general" | ServiceTopic;
-export type Unit = { city: string; state: string; address?: string; hours?: string; phone?: string; mapUrl?: string };
+export type Unit = { city: string; state: string; address?: string; hours?: string; mapUrl?: string };
 export type SiteImage = { src: string; alt: string; width: number; height: number; caption: string; source: string; badge?: string; title?: string; subtitle?: string };
 export type Service = { id: ServiceTopic; number: string; title: string; description: string; examples: string[]; action: string };
 export type DiagnosticTrack = {
@@ -12,11 +12,9 @@ export type DiagnosticTrack = {
   deliverables: string[];
   ctaLabel: string;
 };
-export type BrandPillarIcon = "compass" | "cpu" | "layers" | "shield";
 export type BrandPillarSlide = {
   id: string;
   number: string;
-  icon: BrandPillarIcon;
   title: string;
   text: string;
   image: SiteImage;
@@ -127,8 +125,8 @@ export const site: SiteConfig = {
     hero: {
       src: "/images/hero-space.webp",
       alt: "Ambiente corporativo moderno em vidro com iluminação dourada e sala de reunião executiva da marca SL Contabilidade e Coworking, em imagem conceitual",
-      width: 1376,
-      height: 768,
+      width: 1280,
+      height: 720,
       caption: "Imagem conceitual · identidade SL Contabilidade & Coworking",
       source: "SL Contabilidade & Coworking",
     },
@@ -136,7 +134,6 @@ export const site: SiteConfig = {
       {
         id: "contabilidade-estrategica",
         number: "01",
-        icon: "compass",
         title: "Contabilidade estratégica",
         text: "Leitura clara dos números para orientar decisões seguras em cada fase da empresa.",
         image: {
@@ -151,7 +148,6 @@ export const site: SiteConfig = {
       {
         id: "rotina-moderna",
         number: "02",
-        icon: "cpu",
         title: "Rotina moderna e ágil",
         text: "Processos digitais integrados e triagem rápida pelo WhatsApp, sem burocracia desnecessária.",
         image: {
@@ -166,7 +162,6 @@ export const site: SiteConfig = {
       {
         id: "gestao-estrutura",
         number: "03",
-        icon: "layers",
         title: "Gestão & estrutura juntos",
         text: "Contabilidade, consultoria empresarial e ambientes executivos sob a mesma marca.",
         image: {
@@ -181,7 +176,6 @@ export const site: SiteConfig = {
       {
         id: "proximidade-real",
         number: "04",
-        icon: "shield",
         title: "Proximidade real",
         text: "Atendimento consultivo com presença física em Horizonte e Pacajus.",
         image: {
@@ -244,6 +238,20 @@ export const navigation = [
   { href: "#coworking", label: "Coworking" },
   { href: "#contato", label: "Contato" },
 ];
+
+export function formatIndex(value: number) {
+  return String(value).padStart(2, "0");
+}
+
+export function slugifyUnit(city: string) {
+  const slug = city
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+  return slug || "unidade";
+}
 
 export function unitMapHref(unit: Unit) {
   if (unit.mapUrl) return unit.mapUrl;

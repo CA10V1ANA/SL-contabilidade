@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { contactHref, type ContactTopic } from "@/config/site";
+import { ResilientImage } from "./resilient-image";
 
 export function WhatsAppIcon({ size = 18 }: { size?: number }) {
   return (
@@ -91,13 +91,15 @@ export function Logo({
 } = {}) {
   const content = (
     <>
-      <Image
+      <ResilientImage
         src="/images/sl-logo.webp"
         alt=""
         width={64}
         height={64}
-        priority
+        loading="eager"
         className="logo-emblem"
+        fallbackClassName="logo-emblem logo-emblem-fallback"
+        fallback="SL"
       />
       <span className="logo-divider" aria-hidden="true" />
       <span className="logo-caption">

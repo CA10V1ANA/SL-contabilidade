@@ -314,3 +314,84 @@ test("cada serviço abre seu formulário e monta a mensagem sem disparar o envio
   await page.getByRole("button", { name: "Consultar disponibilidade" }).click();
   await expect(page.getByRole("dialog", { name: "Qual espaço funciona pra você?" })).toBeVisible();
 });
+
+test("robustez em 320px/2560px, teclado em tablists, pausa/dots em A SL e UX do modal", async ({ page }) => {
+  // 1. Pior largura estreita (320px): zero rolagem horizontal em todas as seções
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const id of ["inicio", "diagnostico", "solucoes", "a-sl", "coworking", "duvidas", "contato"]) {
+    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+
+  // 2. Desktop compacto (920px): dropdown nunca vaza pela borda esquerda/direita e devolve foco no Escape
+  await page.setViewportSize({ width: 920, height: 900 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  const solutionsTrigger = page.getByRole("button", { name: "Soluções" });
+  await solutionsTrigger.click();
+  const popover = page.locator("#solutions-popover");
+  await expect(popover).toBeVisible();
+  const popBox = await popover.boundingBox();
+  expect(popBox).not.toBeNull();
+  expect(popBox!.x).toBeGreaterThanOrEqual(0);
+  expect(popBox!.x + popBox!.width).toBeLessThanOrEqual(920);
+  await page.keyboard.press("Escape");
+  await expect(solutionsTrigger).toBeFocused();
+
+  // Deep-link do dropdown abre o serviço correspondente no acordeão
+  await solutionsTrigger.click();
+  await popover.getByRole("link", { name: /Consultoria Empresarial/ }).click();
+  await expect(page.getByRole("button", { name: "04 Consultoria empresarial" })).toHaveAttribute("aria-expanded", "true");
+
+  // 3. Coworking grid em 1440px e ultrawide 2560px sem estouro do container
+  for (const width of [1440, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator("#coworking").scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    const gridBox = await page.locator(".coworking-grid").boundingBox();
+    const galleryBox = await page.locator(".gallery").boundingBox();
+    expect(gridBox).not.toBeNull();
+    expect(galleryBox).not.toBeNull();
+    expect(galleryBox!.x + galleryBox!.width).toBeLessThanOrEqual(gridBox!.x + gridBox!.width + 1);
+  }
+
+  // 4. Navegação por teclado WAI-ARIA em BusinessDiagnostic e Gallery
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const activeDiagTab = page.locator('#diagnostico [role="tab"][aria-selected="true"]');
+  await activeDiagTab.focus();
+  await page.keyboard.press("End");
+  await expect(page.locator("#diag-tab-coworking")).toBeFocused();
+  await expect(page.locator("#diag-tab-coworking")).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Home");
+  await expect(page.locator("#diag-tab-opening")).toBeFocused();
+
+  const activeGalleryTab = page.locator('#coworking [role="tab"][aria-selected="true"]');
+  await activeGalleryTab.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".gallery-controls")).toContainText("02 / 02");
+
+  // 5. Vitrine 02 / A SL: pausa explícita, contador e indicadores de pilar
+  const pauseBtn = page.getByRole("button", { name: "Pausar apresentação automática" });
+  await pauseBtn.click();
+  await expect(page.getByRole("button", { name: "Retomar apresentação automática" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: /Ir para pilar 04/ }).click();
+  await expect(page.locator(".about-counter")).toHaveText("04 / 04");
+  await expect(page.locator("#a-sl").getByRole("heading", { level: 2, name: "Proximidade real" })).toBeVisible();
+
+  // 6. Modal de triagem: validação inline, contador de caracteres e fechamento pelo backdrop
+  await page.getByRole("button", { name: "Consultar disponibilidade" }).click();
+  const dialog = page.getByRole("dialog", { name: "Qual espaço funciona pra você?" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".inquiry-char-count")).toHaveText("0/300");
+  await dialog.getByRole("button", { name: "Continuar no WhatsApp" }).click();
+  await expect(dialog.locator(".inquiry-error")).toBeVisible();
+  await dialog.getByLabel(/Quer acrescentar algo/).fill("Sala executiva");
+  await expect(dialog.locator(".inquiry-char-count")).toHaveText("14/300");
+  await dialog.click({ position: { x: 2, y: 2 } });
+  // Clique fora do conteúdo (no elemento dialog quando clicado na margem/backdrop)
+  await dialog.evaluate((el: HTMLDialogElement) => {
+    el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  });
+  await expect(dialog).toBeHidden();
+});

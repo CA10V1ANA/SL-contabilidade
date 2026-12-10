@@ -39,33 +39,25 @@ Editar **src/config/site.ts**:
 - `units`: endereços e horários de Horizonte e Pacajus conforme o destaque Localização da SL. O link do Google Maps usa o endereço, a cidade e o estado, a menos que haja um `mapUrl` específico. Campos ausentes não são renderizados. Não inferir disponibilidade de um serviço nas duas unidades.
 - `images`: substituir as fotos ilustrativas por fotos autorizadas da equipe, atendimento e instalações. Atualizar descrição, legenda e dimensões. Nenhuma fotografia atual representa a SL.
 - `services` e `faq`: validar o escopo e as condições de atendimento com o cliente.
-- Logo oficial: substituir a identificação tipográfica provisória em `src/components/shared.tsx` e o favicon em `src/app/icon.svg`.
-- Domínio: confirmar antes de adicionar canonical, sitemap ou dados estruturados com URLs absolutas.
+- Logo oficial: presente em `public/images/sl-logo.webp` e ícones de aplicativo em `src/app/icon.png` e `src/app/apple-icon.png` (com fallback automático para monograma `SL` em caso de falha de rede).
+- Domínio: confirmar antes de adicionar `metadataBase`, canonical, sitemap ou dados estruturados com URLs absolutas.
 
 Sem WhatsApp, os CTAs chegam a `#contato`, onde o visitante encontra o Instagram real. Prazos, preços, depoimentos e métricas não foram inventados. Os contatos do coworking solicitam informações; não confirmam reservas.
 
 ## Imagens e licenças
 
-Fotografias ilustrativas baixadas do Unsplash em 02/11/2026, armazenadas localmente e convertidas para WebP 1400×1000. Licença: https://unsplash.com/license (uso comercial permitido; não redistribuir como banco de fotos).
-
-| Arquivo | Origem |
-| --- | --- |
-| `public/images/conversation.webp` | https://images.unsplash.com/photo-1521737711867-e3b97375f902 |
-| `public/images/meeting.webp` | https://images.unsplash.com/photo-1497366811353-6870744d04b2 |
-| `public/images/office.webp` | https://images.unsplash.com/photo-1497366754035-f200968a6e72 |
-
-A fita azul, o portal e as letras em contorno são SVG original, em `src/components/direction-artwork.tsx`. Não foi usado o mockup inteiro como fundo. Manrope é distribuída pelo Fontsource (SIL Open Font License), servida localmente. Lucide usa licença ISC. Motion usa MIT. Não há código copiado de Codrops, React Bits, Magic UI ou Aceternity.
+Imagens conceituais e ilustrativas em WebP armazenadas localmente em `public/images/` (hero, pilares da marca, espaços de coworking e logo) e sequência de quadros do hero em `public/frames/hero/` (`frame_001.webp` a `frame_095.webp`). Manrope é distribuída pelo Fontsource (SIL Open Font License), servida localmente. Lucide usa licença ISC. Motion usa MIT.
 
 ## Organização
 
-- `src/app`: layout, metadados, página de servidor e estilos.
-- `src/components`: identidade, cabeçalho, acordeões, galeria, revelações e arte.
-- `src/config/site.ts`: dados tipados e construção dos links de contato.
-- `tests/site.spec.ts`: testes de navegador.
-- `docs/design.md`: decisões visuais e referências.
+- `src/app`: layout, metadados/viewport, página de servidor e estilos (`globals.css`).
+- `src/components`: cabeçalho com navegação e wayfinding, scrubber do hero, diagnóstico interativo, acordeões, vitrine de pilares (`BrandPillarsShowcase`), galeria, formulário de triagem (`ServiceInquiry`), cartões de unidade, revelações e imagem resiliente.
+- `src/config/site.ts` e `src/config/service-inquiry.ts`: dados tipados, helpers de slug/índice e construção das mensagens do WhatsApp.
+- `tests/site.spec.ts` e `tests/contact.spec.ts`: testes automatizados de navegador e unidade.
+- `docs/design.md`: decisões visuais e direção técnica.
 
-A rolagem é nativa; movimentos respeitam `prefers-reduced-motion`. O menu usa diálogo nativo para conter foco e fechar por Escape; a navegação devolve foco ao destino. O conteúdo principal permanece visível mesmo sem animação. As interações requerem JavaScript.
+A rolagem é nativa; movimentos respeitam `prefers-reduced-motion`, `prefers-reduced-transparency` e `prefers-contrast`. Os diálogos usam `<dialog>` nativo com foco contido, fechamento por Escape ou clique no backdrop e devolução de foco ao gatilho. O conteúdo principal permanece visível sem JavaScript.
 
 ## Dependências
 
-`npm audit --omit=dev` não encontrou vulnerabilidades nas dependências de produção na verificação inicial. A auditoria completa apontou 16 ocorrências moderadas na cadeia de ferramentas ESLint/minimatch (GHSA-g3hv-75wg-m249). O npm propõe downgrades incompatíveis; não foi aplicado `audit fix --force`. Reavaliar quando as ferramentas publicarem versões compatíveis com a correção. Essas dependências são usadas em desenvolvimento e não no código entregue ao navegador.
+`npm audit --omit=dev` não encontrou vulnerabilidades nas dependências de produção na verificação inicial. Achados em ferramentas de desenvolvimento (`eslint` / `minimatch`) não afetam o código entregue ao navegador.

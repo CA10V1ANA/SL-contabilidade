@@ -8,7 +8,7 @@ import {
   Wifi,
   Briefcase,
 } from "lucide-react";
-import { site, navigation, contactHref, hasWhatsApp } from "@/config/site";
+import { site, navigation, contactHref, hasWhatsApp, slugifyUnit } from "@/config/site";
 import { Header } from "@/components/header";
 import {
   Logo,
@@ -102,7 +102,6 @@ export default function Home() {
                         </defs>
                         <path
                           className="hero-brush-main"
-                          pathLength={100}
                           d="M4 17.5C68 8.2 162 4.4 274 9.2"
                           stroke="url(#sl-brush-grad)"
                           strokeWidth="5.4"
@@ -110,7 +109,6 @@ export default function Home() {
                         />
                         <path
                           className="hero-brush-sub"
-                          pathLength={100}
                           d="M32 23.2C96 15.8 168 12.8 242 14.2"
                           stroke="url(#sl-brush-grad)"
                           strokeWidth="2.6"
@@ -157,26 +155,28 @@ export default function Home() {
                   ))}
                 </nav>
 
-                <div className="hero-units-badge">
-                  <SolidMapPinIcon width={32} height={42} />
-                  <span className="hero-units-divider" aria-hidden="true" />
-                  <div className="hero-units-text">
-                    <span className="hero-units-kicker">Unidades:</span>
-                    <div className="hero-units-links">
-                      {site.units.map((unit, idx) => (
-                        <span key={unit.city} className="hero-unit-item">
-                          <a href={`#unidade-${unit.city.toLowerCase()}`}>{unit.city}</a>
-                          {idx < site.units.length - 1 ? <span aria-hidden="true">|</span> : null}
-                        </span>
-                      ))}
+                {site.units.length > 0 ? (
+                  <div className="hero-units-badge">
+                    <SolidMapPinIcon width={32} height={42} />
+                    <span className="hero-units-divider" aria-hidden="true" />
+                    <div className="hero-units-text">
+                      <span className="hero-units-kicker">Unidades:</span>
+                      <div className="hero-units-links">
+                        {site.units.map((unit, idx) => (
+                          <span key={`${unit.city}-${idx}`} className="hero-unit-item">
+                            <a href={`#unidade-${slugifyUnit(unit.city)}`}>{unit.city}</a>
+                            {idx < site.units.length - 1 ? <span aria-hidden="true">|</span> : null}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
+                ) : null}
               </div>
             </div>
 
             {/* Minimal real-time golden scroll-scrubbing progress bar */}
-            <div className="hero-scrub-indicator" data-hero-scrub-indicator data-scrolled="false" aria-hidden="true">
+            <div className="hero-scrub-indicator" aria-hidden="true">
               <span className="hero-scrub-rail">
                 <span className="hero-scrub-fill" data-hero-scrub-fill />
               </span>
@@ -280,8 +280,8 @@ export default function Home() {
               </Reveal>
 
               <div className="units">
-                {site.units.map(unit => (
-                  <UnitCard key={unit.city} unit={unit} />
+                {site.units.map((unit, idx) => (
+                  <UnitCard key={`${unit.city}-${idx}`} unit={unit} />
                 ))}
               </div>
             </div>
