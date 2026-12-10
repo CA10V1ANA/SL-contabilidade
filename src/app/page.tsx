@@ -8,7 +8,7 @@ import {
   Wifi,
   Briefcase,
 } from "lucide-react";
-import { site, navigation, contactHref, hasWhatsApp, slugifyUnit } from "@/config/site";
+import { site, navigation, contactHref, hasWhatsApp } from "@/config/site";
 import { Header } from "@/components/header";
 import {
   Logo,
@@ -16,7 +16,6 @@ import {
   SectionLabel,
   WhatsAppIcon,
   ConsultingChartIcon,
-  SolidMapPinIcon,
 } from "@/components/shared";
 import { BrandPillarsShowcase } from "@/components/brand-pillars-showcase";
 import { BusinessDiagnostic } from "@/components/business-diagnostic";
@@ -154,24 +153,6 @@ export default function Home() {
                     </a>
                   ))}
                 </nav>
-
-                {site.units.length > 0 ? (
-                  <div className="hero-units-badge">
-                    <SolidMapPinIcon width={32} height={42} />
-                    <span className="hero-units-divider" aria-hidden="true" />
-                    <div className="hero-units-text">
-                      <span className="hero-units-kicker">Unidades:</span>
-                      <div className="hero-units-links">
-                        {site.units.map((unit, idx) => (
-                          <span key={`${unit.city}-${idx}`} className="hero-unit-item">
-                            <a href={`#unidade-${slugifyUnit(unit.city)}`}>{unit.city}</a>
-                            {idx < site.units.length - 1 ? <span aria-hidden="true">|</span> : null}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
               </div>
             </div>
 
@@ -218,7 +199,7 @@ export default function Home() {
               </h2>
               <p className="coworking-lead">
                 Conheça a estrutura da SL para reuniões executivas, endereço fiscal e encontros corporativos em
-                Horizonte e Pacajus.
+                Horizonte.
               </p>
 
               <ul className="coworking-features">
@@ -271,11 +252,11 @@ export default function Home() {
                   Perto do seu <span className="navy-accent">negócio.</span>
                 </h2>
                 <p className="contact-description">
-                  Unidades em Horizonte e Pacajus preparadas para receber sua empresa. Acesse o mapa, copie o endereço
-                  ou fale direto com a unidade desejada.
+                  Nossa unidade em Horizonte está preparada para receber sua empresa. Acesse o mapa, copie o endereço
+                  ou fale direto com a equipe.
                 </p>
                 <p className="unit-note">
-                  Converse com a equipe sobre atendimento e disponibilidade de serviços em cada unidade.
+                  Converse com a equipe sobre atendimento presencial, consultoria e disponibilidade de espaços.
                 </p>
               </Reveal>
 
@@ -346,7 +327,7 @@ export default function Home() {
             </nav>
           </div>
           <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} {site.name}. Horizonte e Pacajus · CE.</p>
+            <p>© {new Date().getFullYear()} {site.name}. Horizonte · CE.</p>
             <p>{site.tagline}</p>
           </div>
         </div>

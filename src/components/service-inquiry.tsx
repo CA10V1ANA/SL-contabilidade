@@ -153,24 +153,26 @@ export function ServiceInquiry({
                 </div>
               );
             })}
-            <div className="inquiry-field">
-              <label htmlFor={`${id}-unit`}>
-                Unidade de interesse<small>Opcional</small>
-              </label>
-              <select
-                id={`${id}-unit`}
-                value={unit}
-                onChange={event => {
-                  setSubmitted(false);
-                  setUnit(event.currentTarget.value);
-                }}
-              >
-                <option value="">Sem preferência</option>
-                {site.units.map((item, idx) => (
-                  <option key={`${item.city}-${idx}`}>{item.city}</option>
-                ))}
-              </select>
-            </div>
+            {site.units.length > 1 ? (
+              <div className="inquiry-field">
+                <label htmlFor={`${id}-unit`}>
+                  Unidade de interesse<small>Opcional</small>
+                </label>
+                <select
+                  id={`${id}-unit`}
+                  value={unit}
+                  onChange={event => {
+                    setSubmitted(false);
+                    setUnit(event.currentTarget.value);
+                  }}
+                >
+                  <option value="">Sem preferência</option>
+                  {site.units.map((item, idx) => (
+                    <option key={`${item.city}-${idx}`}>{item.city}</option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
             <div className="inquiry-field">
               <div className="inquiry-field-head">
                 <label htmlFor={`${id}-details`}>

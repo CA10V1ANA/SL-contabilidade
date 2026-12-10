@@ -47,7 +47,6 @@ export const site: SiteConfig = {
   },
   units: [
     { city: "Horizonte", state: "CE", address: "Av. Juvenal de Castro, 316 · Centro", hours: "Segunda a sexta, das 8h às 17h" },
-    { city: "Pacajus", state: "CE", address: "Rua Poeta Pedro Cesario, 212 · Centro", hours: "Segunda a sexta, das 8h às 17h" },
   ],
   services: [
     {
@@ -71,7 +70,7 @@ export const site: SiteConfig = {
       number: "03",
       title: "Conhecer o coworking",
       description: "Ambientes corporativos modernos para reuniões, atendimento a clientes, endereço fiscal e conexões que impulsionam o seu negócio.",
-      examples: ["Endereço fiscal", "Sala de reunião", "Disponibilidade por unidade"],
+      examples: ["Endereço fiscal", "Sala de reunião", "Agendamento de visita"],
       action: "Encontre seu próximo espaço",
     },
     {
@@ -115,7 +114,7 @@ export const site: SiteConfig = {
       id: "coworking",
       moment: "Preciso de espaço ou endereço fiscal",
       shortLabel: "Coworking & Salas",
-      summary: "Estrutura executiva para receber clientes, realizar reuniões e formalizar seu endereço comercial em Horizonte ou Pacajus.",
+      summary: "Estrutura executiva para receber clientes, realizar reuniões e formalizar seu endereço comercial em Horizonte.",
       recommendation: "Espaços & Endereço Fiscal SL",
       deliverables: ["Endereço fiscal regularizado", "Salas de reunião equipadas", "Ambiente profissional para conexões"],
       ctaLabel: "Consultar espaços disponíveis",
@@ -177,7 +176,7 @@ export const site: SiteConfig = {
         id: "proximidade-real",
         number: "04",
         title: "Proximidade real",
-        text: "Atendimento consultivo com presença física em Horizonte e Pacajus.",
+        text: "Atendimento consultivo com presença física em Horizonte.",
         image: {
           src: "/images/sl-proximidade-real.webp",
           alt: "Consultor e cliente em conversa acolhedora e consultiva à mesa em lounge executivo moderno com café e caderno de anotações",
@@ -214,10 +213,10 @@ export const site: SiteConfig = {
     ],
   },
   faq: [
-    { question: "Como conversar com a equipe?", answer: "Use qualquer botão de atendimento do site ou escolha sua necessidade na seção de soluções. Você pode informar rapidamente o contexto e a unidade desejada antes de abrir a conversa no WhatsApp." },
+    { question: "Como conversar com a equipe?", answer: "Use qualquer botão de atendimento do site ou escolha sua necessidade na seção de soluções. Você pode informar rapidamente o contexto da sua empresa antes de abrir a conversa no WhatsApp." },
     { question: "Como solicitar uma proposta?", answer: "Selecione o serviço de seu interesse ou fale direto com a SL pelo WhatsApp informando sua atividade e momento da empresa. A equipe analisa sua demanda e apresenta a proposta mais adequada." },
-    { question: "Como conhecer o coworking?", answer: "Fale com a SL para consultar as opções de endereço fiscal e sala de reunião, a unidade de atendimento e a possibilidade de uma visita. O contato é uma solicitação de informações, não uma reserva." },
-    { question: "Os serviços estão disponíveis nas duas cidades?", answer: "A SL atua com unidades em Horizonte e Pacajus. Consulte a equipe sobre o serviço e a unidade de seu interesse para confirmar disponibilidade e formato de atendimento." },
+    { question: "Como conhecer o coworking?", answer: "Fale com a SL para consultar as opções de endereço fiscal e sala de reunião e a possibilidade de uma visita na unidade de Horizonte. O contato é uma solicitação de informações, não uma reserva." },
+    { question: "Onde fica o atendimento presencial da SL?", answer: "A SL atende presencialmente em Horizonte (Av. Juvenal de Castro, 316 · Centro), além de oferecer atendimento consultivo ágil pelo WhatsApp. Consulte a equipe para confirmar disponibilidade e formato de atendimento." },
   ],
 };
 

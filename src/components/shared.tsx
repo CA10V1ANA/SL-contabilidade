@@ -40,17 +40,6 @@ export function ConsultingChartIcon({ size = 30 }: { size?: number }) {
   );
 }
 
-export function SolidMapPinIcon({ width = 34, height = 44 }: { width?: number; height?: number }) {
-  return (
-    <svg width={width} height={height} viewBox="0 0 36 46" fill="none" aria-hidden="true" className="hero-units-pin">
-      <path
-        d="M18 1.5C8.89 1.5 1.5 8.89 1.5 18C1.5 29.8 15.6 42.6 17.1 43.9C17.62 44.36 18.38 44.36 18.9 43.9C20.4 42.6 34.5 29.8 34.5 18C34.5 8.89 27.11 1.5 18 1.5ZM18 23.8C14.8 23.8 12.2 21.2 12.2 18C12.2 14.8 14.8 12.2 18 12.2C21.2 12.2 23.8 14.8 23.8 18C23.8 21.2 21.2 23.8 18 23.8Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
 export function ContactLink({
   children = "Fale com a SL",
   topic = "general",

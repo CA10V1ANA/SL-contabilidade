@@ -14,7 +14,7 @@ const solutionShortcuts: {
   { href: "#diagnostico", title: "Diagnóstico Rápido SL", desc: "Descubra a trilha ideal para o momento da sua empresa", icon: TrendingUp },
   { href: "#solucoes", title: "Contabilidade & Abertura", desc: "Abertura de CNPJ, rotina fiscal, tributária e trabalhista", icon: Calculator, serviceId: "accounting" },
   { href: "#solucoes", title: "Consultoria Empresarial", desc: "Gestão financeira e planejamento tributário estratégico", icon: Briefcase, serviceId: "consulting" },
-  { href: "#coworking", title: "Coworking & Salas", desc: "Endereço fiscal e salas executivas em Horizonte e Pacajus", icon: Building2 },
+  { href: "#coworking", title: "Coworking & Salas", desc: "Endereço fiscal e salas executivas em Horizonte", icon: Building2 },
 ];
 
 type HeaderSurface = "hero" | "dark" | "light";

@@ -58,7 +58,7 @@ export function BusinessDiagnostic() {
               Selecione sua necessidade abaixo para montar seu atendimento direcionado com a equipe SL em poucos segundos.
             </p>
           </div>
-          {site.units.length > 0 ? (
+          {site.units.length > 1 ? (
             <div className="diagnostic-unit-picker" role="group" aria-label="Escolher unidade de preferência">
               <span className="diagnostic-unit-label">
                 <MapPin size={14} aria-hidden="true" /> Unidade preferida:

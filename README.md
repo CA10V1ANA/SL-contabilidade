@@ -36,7 +36,7 @@ Editar **src/config/site.ts**:
 
 - `whatsapp`: configurado com o número confirmado pelo cliente, **+55 85 3336-4534** (`558533364534`). Os botões gerais de contato abrem o WhatsApp diretamente. Os CTAs de serviço abrem uma triagem curta; o visitante revisa e envia a mensagem pelo WhatsApp.
 - `messages` e `src/config/service-inquiry.ts`: mensagens e perguntas por serviço. As respostas não são gravadas pelo site. No WhatsApp, a mensagem é preenchida para revisão; nenhum envio é automático.
-- `units`: endereços e horários de Horizonte e Pacajus conforme o destaque Localização da SL. O link do Google Maps usa o endereço, a cidade e o estado, a menos que haja um `mapUrl` específico. Campos ausentes não são renderizados. Não inferir disponibilidade de um serviço nas duas unidades.
+- `units`: endereço e horário da unidade ativa em Horizonte. O link do Google Maps usa o endereço, a cidade e o estado, a menos que haja um `mapUrl` específico. Campos ausentes não são renderizados. Se mais unidades forem adicionadas no futuro, o seletor de unidade reaparece automaticamente.
 - `images`: substituir as fotos ilustrativas por fotos autorizadas da equipe, atendimento e instalações. Atualizar descrição, legenda e dimensões. Nenhuma fotografia atual representa a SL.
 - `services` e `faq`: validar o escopo e as condições de atendimento com o cliente.
 - Logo oficial: presente em `public/images/sl-logo.webp` e ícones de aplicativo em `src/app/icon.png` e `src/app/apple-icon.png` (com fallback automático para monograma `SL` em caso de falha de rede).

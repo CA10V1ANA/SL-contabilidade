@@ -26,18 +26,17 @@ for (const width of [390, 768, 1440]) {
   });
 }
 
-test("diagnóstico interativo direciona serviço e unidade para o modal", async ({ page }) => {
+test("diagnóstico interativo direciona serviço para o modal", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/#diagnostico");
-  await page.getByRole("button", { name: "Pacajus", exact: true }).click();
+  await expect(page.getByText(/Pacajus/i)).toHaveCount(0);
+  await expect(page.locator("#inicio .hero-units-badge")).toHaveCount(0);
   await page.getByRole("tab", { name: /Busco gestão e consultoria/ }).click();
   await expect(page.getByRole("tabpanel")).toContainText("Consultoria & Gestão SL");
-  await expect(page.getByRole("tabpanel")).toContainText("Unidade Pacajus");
   await page.getByRole("button", { name: "Conversar sobre consultoria" }).click();
   const dialog = page.getByRole("dialog", { name: "Como a SL pode apoiar sua gestão?" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByLabel(/Unidade de interesse/)).toHaveValue("Pacajus");
-  await expect(dialog.locator(".inquiry-preview")).toContainText("Unidade de interesse: Pacajus");
+  await expect(dialog.locator(".inquiry-preview")).toContainText("consultoria empresarial");
   await dialog.getByRole("button", { name: "Fechar formulário" }).click();
   await expect(dialog).toBeHidden();
 });
@@ -201,7 +200,7 @@ test("scroll-scrub do hero, movimento reduzido e conteúdo sem JavaScript", asyn
   await context.close();
 });
 
-test("pins e endereços direcionam ao Maps da unidade correta", async ({ page, context }) => {
+test("pin e endereço direcionam ao Maps da unidade Horizonte", async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await context.route("https://www.google.com/maps/search/**", route =>
     route.fulfill({
@@ -210,25 +209,23 @@ test("pins e endereços direcionam ao Maps da unidade correta", async ({ page, c
     }),
   );
   await page.goto("/#contato");
-  for (const [city, address] of [
-    ["Horizonte", "Av. Juvenal de Castro, 316"],
-    ["Pacajus", "Rua Poeta Pedro Cesario, 212"],
-  ]) {
-    const link = page.getByRole("link", { name: city + ": ver no mapa (Google Maps, nova aba)" });
-    await expect(link).toContainText(address);
-    await expect(link.locator(".unit-heading svg")).toBeVisible();
-    await expect(link.locator("..")).toContainText("Segunda a sexta, das 8h às 17h");
-    const popupPromise = context.waitForEvent("page");
-    await link.locator(".unit-heading svg").click();
-    const popup = await popupPromise;
-    await popup.waitForLoadState("domcontentloaded");
-    const url = new URL(popup.url());
-    expect(url.origin).toBe("https://www.google.com");
-    expect(url.pathname).toBe("/maps/search/");
-    expect(url.searchParams.get("api")).toBe("1");
-    expect(url.searchParams.get("query")).toBe(address + ", Centro, " + city + " - CE");
-    await popup.close();
-  }
+  await expect(page.locator(".unit")).toHaveCount(1);
+  const city = "Horizonte";
+  const address = "Av. Juvenal de Castro, 316";
+  const link = page.getByRole("link", { name: city + ": ver no mapa (Google Maps, nova aba)" });
+  await expect(link).toContainText(address);
+  await expect(link.locator(".unit-heading svg")).toBeVisible();
+  await expect(link.locator("..")).toContainText("Segunda a sexta, das 8h às 17h");
+  const popupPromise = context.waitForEvent("page");
+  await link.locator(".unit-heading svg").click();
+  const popup = await popupPromise;
+  await popup.waitForLoadState("domcontentloaded");
+  const url = new URL(popup.url());
+  expect(url.origin).toBe("https://www.google.com");
+  expect(url.pathname).toBe("/maps/search/");
+  expect(url.searchParams.get("api")).toBe("1");
+  expect(url.searchParams.get("query")).toBe(address + ", Centro, " + city + " - CE");
+  await popup.close();
 });
 
 test("cada serviço abre seu formulário e monta a mensagem sem disparar o envio", async ({ page, context }) => {
@@ -285,7 +282,6 @@ test("cada serviço abre seu formulário e monta a mensagem sem disparar o envio
     expect(context.pages()).toHaveLength(1);
     await expect(question).toBeFocused();
     await question.selectOption(item.value);
-    await dialog.getByLabel(/Unidade de interesse/).selectOption("Pacajus");
     await dialog.getByLabel(/Quer acrescentar algo/).fill("Quero saber como funciona.");
     if (item.summary === "Etapa") {
       const accessibility = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -301,7 +297,6 @@ test("cada serviço abre seu formulário e monta a mensagem sem disparar o envio
     expect([...url.searchParams.keys()]).toEqual(["text"]);
     const message = url.searchParams.get("text");
     expect(message).toContain(`${item.summary}: ${item.value}`);
-    expect(message).toContain("Unidade de interesse: Pacajus");
     expect(message).toContain("Detalhes: Quero saber como funciona.");
     await popup.close();
     await page.keyboard.press("Escape");

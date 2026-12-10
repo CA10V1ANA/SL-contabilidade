@@ -24,7 +24,7 @@ export const serviceInquiries: Record<ServiceTopic, Inquiry> = {
   },
   coworking: {
     heading: "Qual espaço funciona pra você?",
-    intro: "Informe o que procura. A SL confirma as opções por unidade pelo WhatsApp.",
+    intro: "Informe o que procura. A SL confirma as opções disponíveis pelo WhatsApp.",
     questions: [
       { label: "O que você quer consultar?", summary: "Interesse", required: true, options: ["Endereço fiscal", "Sala de reunião", "Quero conhecer as opções"] },
       { label: "Quando você precisa?", summary: "Prazo", options: ["Nesta semana", "Neste mês", "Estou pesquisando"] },
