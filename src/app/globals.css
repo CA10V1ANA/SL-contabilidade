@@ -1634,7 +1634,20 @@ main {
 
 .about-bg-slide img {
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 8%;
+}
+
+/* Keep the group together and the extended booth signage outside the frame. */
+.about-bg-slide[data-pillar="proximidade-real"] {
+  inset: 0 -18% auto -27%;
+  height: min(100%, 79vw);
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .about-bg-slide[data-pillar="proximidade-real"] {
+    top: max(0px, calc(38svh - 30vw));
+    mask-image: linear-gradient(transparent, black 7%, black 65%, transparent);
+  }
 }
 
 .about-scrim {
@@ -2895,8 +2908,14 @@ html:has(.inquiry-dialog[open]) {
   .about-showcase {
     min-height: 100svh;
   }
-  .about-bg-slide img {
-    object-position: 68% center;
+  .about-bg-slide[data-pillar="contabilidade-estrategica"] img {
+    object-position: 66% 8%;
+  }
+  .about-bg-slide[data-pillar="rotina-moderna"] img {
+    object-position: 61% 8%;
+  }
+  .about-bg-slide[data-pillar="gestao-estrutura"] img {
+    object-position: 56% 8%;
   }
   .about-inner {
     padding-block: 104px 48px;

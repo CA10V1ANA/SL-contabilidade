@@ -214,6 +214,7 @@ export function BrandPillarsShowcase({ slides }: { slides: BrandPillarSlide[] })
           <motion.div
             key={slide.id}
             className="about-bg-slide"
+            data-pillar={slide.id}
             aria-hidden={!active}
             initial={false}
             animate={{
