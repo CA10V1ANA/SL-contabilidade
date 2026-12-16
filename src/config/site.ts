@@ -200,7 +200,7 @@ export const site: SiteConfig = {
         subtitle: "Estrutura corporativa para encontros estratégicos, apresentações e foco produtivo.",
       },
       {
-        src: "/images/coworking-lounge.webp?v=2",
+        src: "/images/coworking-lounge.webp?v=672b2361",
         alt: "Fachada da SL Contabilidade & Coworking na Avenida Juvenal de Castro, 316, em Horizonte",
         width: 1205,
         height: 1306,
