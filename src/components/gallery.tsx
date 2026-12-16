@@ -173,7 +173,7 @@ export function Gallery({ images }: { images: SiteImage[] }) {
                 src={item.src}
                 alt={active ? item.alt : ""}
                 fill
-                sizes="(max-width: 899px) 100vw, 60vw"
+                unoptimized
                 fallbackClassName="gallery-bg-fallback"
               />
               <div className="gallery-scrim" aria-hidden="true" />
