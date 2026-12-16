@@ -1957,6 +1957,11 @@ main {
   object-fit: cover;
 }
 
+/* Keep the SL sign above the gallery caption on wide screens. */
+.gallery-frame img[src*="coworking-lounge"] {
+  object-position: 50% 18%;
+}
+
 .gallery-scrim {
   position: absolute;
   inset: 0;
